@@ -103,6 +103,9 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
               {getCaseHeading(item.slug, item.title)}
             </h1>
           </div>
+          {item.subtitle ? (
+            <p className="m-0 max-w-[760px] text-[17px] leading-[1.8] text-zinc-800">{item.subtitle}</p>
+          ) : null}
           {item.tryUrl ? (
             <a
               href={item.tryUrl}
@@ -180,7 +183,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
 
         <section className={`flex flex-col gap-10 py-24 ${shell}`}>
           <div className="flex flex-col gap-4">
-            <BarTitle>{isApp ? "Как это работает" : "Как работает агент"}</BarTitle>
+            <BarTitle>{item.solutionTitle ?? (isApp ? "Как это работает" : "Как работает агент")}</BarTitle>
             <p className="m-0 ml-[21px] max-w-[56ch] text-[14px] leading-[1.9] text-pretty text-[#2a2a2a]">
               {item.solution}
             </p>
