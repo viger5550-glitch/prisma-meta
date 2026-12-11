@@ -3,7 +3,7 @@ import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { landingContainer } from "@/components/meta/StudioLandingIntro";
 import { studioFontVars } from "@/components/meta/studioFonts";
-import { SectionTitle, sans, serif } from "@/components/meta/studioUi";
+import { SectionTitle, dottedHeading, sans } from "@/components/meta/studioUi";
 
 export function PortfolioCaseSummary({ title, problem, solution }: {
   title: string;
@@ -19,11 +19,11 @@ export function PortfolioCaseSummary({ title, problem, solution }: {
         </header>
         <div className="mt-10 max-w-[760px] space-y-9 text-[14px] leading-[1.8]">
           <section className="space-y-4">
-            <h2 className={`text-2xl ${serif}`}>Проблема и почему старое решение не работает</h2>
+            <h2 className={dottedHeading}>Проблема и почему старое решение не работает</h2>
             {problem}
           </section>
-          <section className="space-y-4 border-t border-black/15 pt-8">
-            <h2 className={`text-2xl ${serif}`}>Новое решение и почему оно работает</h2>
+          <section className="space-y-4">
+            <h2 className={dottedHeading}>Новое решение и почему оно работает</h2>
             {solution}
           </section>
         </div>

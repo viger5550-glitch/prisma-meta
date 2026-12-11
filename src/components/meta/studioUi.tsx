@@ -22,6 +22,9 @@ export function Dot({ size = 6 }: { size?: number }) {
   );
 }
 
+/** Заголовок секции с фирменной зелёной точкой слева (продуктовый консалтинг, кейсы портфолио). */
+export const dottedHeading = `relative pl-[16px] text-2xl before:absolute before:left-0 before:top-[0.55em] before:size-[6px] before:rounded-full before:bg-[#00e37a] ${serif}`;
+
 const eyebrowStyle = "m-0 flex items-center gap-[10px] text-[8.5px] font-medium uppercase leading-[1.4] tracking-[.32em]";
 
 export function Eyebrow({ children, color = "#a8a8a8" }: { children: React.ReactNode; color?: string }) {
@@ -45,9 +48,9 @@ export function SectionTitle({ eyebrow, title, back }: {
   return (
     <div className="flex flex-col gap-4">
       {back ? (
-        <Link href={back.href} className={`${eyebrowStyle} w-fit text-[#666] underline-offset-4 hover:underline`}>
+        <Link href={back.href} className={`group ${eyebrowStyle} w-fit text-[#666] underline-offset-4`}>
           <span aria-hidden className="text-[14px] leading-none tracking-normal" style={{ color: GREEN }}>←</span>
-          {back.label}
+          <span className="group-hover:underline">{back.label}</span>
         </Link>
       ) : eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       <div className="flex items-center gap-[18px]">

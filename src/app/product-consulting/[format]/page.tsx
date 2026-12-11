@@ -4,7 +4,7 @@ import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import { MetaSiteFooter, SUPPORT_TG_URL } from "@/components/meta/MetaSiteFooter";
 import { landingContainer } from "@/components/meta/StudioLandingIntro";
 import { studioFontVars } from "@/components/meta/studioFonts";
-import { SectionTitle, sans, serif } from "@/components/meta/studioUi";
+import { SectionTitle, dottedHeading, sans, serif } from "@/components/meta/studioUi";
 
 const formats = {
   consultations: {
@@ -93,7 +93,7 @@ const plans = [
 ];
 
 const buttonStyle = "mt-4 inline-block w-fit bg-[#0a0a0a] px-6 py-3 text-[12px] font-semibold text-white transition-colors hover:bg-[#00e37a] hover:text-[#0a0a0a]";
-const sectionHeading = `relative pl-[16px] text-2xl before:absolute before:left-0 before:top-[0.55em] before:size-[6px] before:rounded-full before:bg-[#00e37a] ${serif}`;
+const sectionHeading = dottedHeading;
 const formatCardStyle = "border border-black/15 border-b-[3px] bg-transparent p-5 transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-b-[#00e37a] hover:shadow-[0_12px_30px_rgba(0,0,0,.08)] focus-within:border-b-[#00e37a] motion-reduce:transition-none motion-reduce:hover:translate-y-0";
 
 export function generateStaticParams() {

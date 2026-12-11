@@ -213,6 +213,9 @@ const SHOW_SMART = false;
 /** Бегущая строка под hero на главной временно скрыта — чтобы вернуть, поставить true. См. docs/hidden-blocks.md. */
 const SHOW_HOME_MARQUEE = false;
 
+/** Блок «Чек-ап встреча» (30 минут · free, записаться на разбор) на главной временно скрыт — чтобы вернуть, поставить true. См. docs/hidden-blocks.md. */
+const SHOW_CHECKUP = false;
+
 function Team() {
   return (
     <section
@@ -468,7 +471,7 @@ export function StudioBusinessPage({
         {SHOW_TEAM ? <Team /> : null}
         {variant === "home" ? <FounderSection /> : null}
         {variant === "agents" && <StudioPortfolio only="business" />}
-        {variant === "agents" ? <AgentsDemo /> : <Contact />}
+        {variant === "agents" ? <AgentsDemo /> : SHOW_CHECKUP ? <Contact /> : null}
       </main>
       <MetaSiteFooter wide />
     </div>
