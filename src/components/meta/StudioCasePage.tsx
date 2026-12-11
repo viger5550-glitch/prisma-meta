@@ -8,6 +8,8 @@ import type { StudioCaseDetails } from "@/components/meta/studioCases";
 import { studioFontVars } from "@/components/meta/studioFonts";
 import { AGENT_PRICE, STUDIO_TG_URL, getCaseHeading } from "@/components/meta/studioHome";
 import { Eyebrow, GREEN, VIOLET, sans, serif, shell } from "@/components/meta/studioUi";
+import { landingBandInsets } from "@/components/meta/StudioLandingIntro";
+import { PortfolioCaseSummary } from "@/components/meta/PortfolioCaseSummary";
 
 function screensLabel(n: number) {
   const mod10 = n % 10;
@@ -78,13 +80,46 @@ function TeamBlock({ team }: { team: NonNullable<StudioCaseDetails["team"]> }) {
 /** Страница агента-товара: галерея, «Знакомо?», почему обычные способы не работают, как работает агент, что вы получаете, что изменится, цена. */
 export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
   const isApp = item.kind === "app";
+  if (isApp) {
+    return (
+      <PortfolioCaseSummary
+        title={getCaseHeading(item.slug, item.title)}
+        problem={
+          <>
+            {item.problem.map((text) => <p key={text}>{text}</p>)}
+            <ul className="list-disc space-y-2 pl-5">
+              {item.tried.map(({ title, text }) => (
+                <li key={title}><strong>{title}</strong> — {text}</li>
+              ))}
+            </ul>
+          </>
+        }
+        solution={
+          <>
+            <p>{item.solution}</p>
+            <ul className="list-disc space-y-2 pl-5">
+              {item.flows.map(({ title, text }) => (
+                <li key={title}><strong>{title}</strong> — {text}</li>
+              ))}
+            </ul>
+            {item.tryUrl && (
+              <a href={item.tryUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-[#0a0a0a] px-6 py-3 font-semibold text-white hover:bg-zinc-800">
+                Попробовать →
+              </a>
+            )}
+          </>
+        }
+      />
+    );
+  }
+  const sectionInsets = isApp ? landingBandInsets : shell;
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#f1f1f1] text-[#0a0a0a] antialiased">
-      <MetaSiteHeader wide />
+      <MetaSiteHeader wide={!isApp} />
       <main className={`${studioFontVars} ${sans}`}>
-        <header className={`flex flex-col gap-[26px] bg-white pb-[88px] pt-[72px] ${shell}`}>
+        <header className={`flex flex-col gap-[26px] bg-white pb-[88px] pt-[72px] ${sectionInsets}`}>
           <Link
-            href={isApp ? "/#portfolio" : "/agents#portfolio"}
+            href={isApp ? "/portfolio" : "/agents#portfolio"}
             className="self-start text-[9px] font-bold uppercase leading-none tracking-[.24em] text-[#0a0a0a] hover:opacity-70"
           >
             ← Всё портфолио
@@ -148,7 +183,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
           )}
         </header>
 
-        <section className={`flex flex-wrap items-start gap-x-[6vw] gap-y-12 py-24 ${shell}`}>
+        <section className={`flex flex-wrap items-start gap-x-12 gap-y-12 py-24 ${sectionInsets}`}>
           <div className="flex flex-[1_1_220px] flex-col gap-4">
             <Eyebrow>Знакомо?</Eyebrow>
             <p className={`m-0 text-[clamp(30px,3.4vw,46px)] italic leading-[1.15] text-balance ${serif}`}>
@@ -164,7 +199,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
           </div>
         </section>
 
-        <section className={`flex flex-col gap-10 bg-white py-24 ${shell}`}>
+        <section className={`flex flex-col gap-10 bg-white py-24 ${sectionInsets}`}>
           <BarTitle>{item.triedTitle}</BarTitle>
           <ul className="m-0 ml-[21px] flex max-w-[760px] list-none flex-col border-t border-[#e2e2e2] p-0">
             {item.tried.map((t) => (
@@ -181,7 +216,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
           </ul>
         </section>
 
-        <section className={`flex flex-col gap-10 py-24 ${shell}`}>
+        <section className={`flex flex-col gap-10 py-24 ${sectionInsets}`}>
           <div className="flex flex-col gap-4">
             <BarTitle>{item.solutionTitle ?? (isApp ? "Как это работает" : "Как работает агент")}</BarTitle>
             <p className="m-0 ml-[21px] max-w-[56ch] text-[14px] leading-[1.9] text-pretty text-[#2a2a2a]">
@@ -191,7 +226,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
           {item.team ? <TeamBlock team={item.team} /> : <StudioCaseFlows flows={item.flows} linked={item.linkedFlows} />}
         </section>
 
-        <section className={`flex flex-col gap-10 bg-white py-24 ${shell}`}>
+        <section className={`flex flex-col gap-10 bg-white py-24 ${sectionInsets}`}>
           <BarTitle>Что вы получаете</BarTitle>
           <div className="ml-[21px] grid max-w-[1000px] gap-x-12 gap-y-8 [grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))]">
             {item.flows.map((flow) => (
@@ -215,7 +250,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
           </div>
         </section>
 
-        <section className={`flex flex-col gap-10 py-24 ${shell}`}>
+        <section className={`flex flex-col gap-10 py-24 ${sectionInsets}`}>
           <BarTitle>Что изменится</BarTitle>
           <ul className="m-0 ml-[21px] grid max-w-[1000px] list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))]">
             {metricsOf(item).map((metric) => (
@@ -230,7 +265,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
 
         <section
           id="buy"
-          className={`flex flex-wrap items-center justify-between gap-10 border-t border-[#e2e2e2] bg-white py-[70px] ${shell}`}
+          className={`flex flex-wrap items-center justify-between gap-10 border-t border-[#e2e2e2] bg-white py-[70px] ${sectionInsets}`}
         >
           <div className="flex flex-col gap-[10px]">
             <Eyebrow>{isApp ? "Разработка продукта" : "Разработка агента"}</Eyebrow>
@@ -257,7 +292,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
         </section>
 
       </main>
-      <MetaSiteFooter wide />
+      <MetaSiteFooter wide={!isApp} />
     </div>
   );
 }

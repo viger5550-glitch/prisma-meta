@@ -6,7 +6,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Навигация: хедер и «← Всё портфолио» в кейсах
 
-Пункты `MetaSiteHeader` заданы списком `NAV_ITEMS` в самом компоненте: сейчас там один пункт «Agents» → `/agents`, портфолио в шапку не выносим. Над заголовком каждой страницы `/cases/*` и `/foody` — ссылка «← Всё портфолио» (Apps → `/#portfolio`, агенты → `/agents#portfolio`). На профиль основателя `/founder` ведёт кликабельная ава в hero главной. На всех страницах в шапке слева логотип **PRISMA** (ведёт на главную `/`), справа меню. Главная `/` — кейсы Apps (`StudioBusinessPage`, `variant="home"`). `/agents` — лендинг агентов (`variant="agents"`) со страницами `/cases/*`. `/business` и `/health-tech` редиректят на `/agents` и `/`.
+Пункты `MetaSiteHeader` заданы списком `NAV_ITEMS` в самом компоненте: «Портфолио» → `/portfolio`, «Продуктовый консалтинг» → `/product-consulting`. Над заголовком каждой страницы `/cases/*` и `/foody` — ссылка «← Всё портфолио» (Apps → `/portfolio`, агенты → `/agents#portfolio`). На профиль основателя `/founder` ведёт кликабельная ава в hero главной. На всех страницах в шапке слева логотип **PRISMA** (ведёт на главную `/`), справа меню. Главная `/` использует `StudioBusinessPage` с `variant="home"`. Кейсы Apps вынесены на `/portfolio`. `/agents` — лендинг агентов (`variant="agents"`) со страницами `/cases/*`. `/business` и `/health-tech` редиректят на `/agents` и `/`.
 
 ## Стиль страниц-лендингов
 

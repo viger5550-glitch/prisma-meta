@@ -5,9 +5,14 @@ import { usePathname } from "next/navigation";
 
 import { shell as studioShell } from "./studioUi";
 
-/** Меню шапки: лендинг агентов. На /founder ведёт ава в hero главной. */
+/** Меню шапки. На /founder ведёт ава в hero главной. */
 const NAV_ITEMS: { id: string; title: string; href: string }[] = [
-  { id: "agents", title: "Agents", href: "/agents" },
+  { id: "portfolio", title: "Портфолио", href: "/portfolio" },
+  {
+    id: "product-consulting",
+    title: "Продуктовый консалтинг",
+    href: "/product-consulting",
+  },
 ];
 
 const interSans = "font-[family-name:var(--font-manifest-inter),system-ui,sans-serif]";

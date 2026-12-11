@@ -12,8 +12,6 @@ import {
 } from "@/components/meta/studioHome";
 import { studioFontVars } from "@/components/meta/studioFonts";
 import { StudioPortfolio } from "@/components/meta/StudioPortfolio";
-import { StudioCaseFlows } from "@/components/meta/StudioCaseFlows";
-import { getStudioCaseBySlug } from "@/components/meta/studioCases";
 import {
   Dot,
   Eyebrow,
@@ -32,21 +30,19 @@ type Variant = "home" | "agents";
 const HERO = {
   home: {
     eyebrow: "Лаборатория по созданию AI native продуктов",
-    lead: "Запускаю продукты от идеи до mvp для тех, чья работа —",
-    accent: "менять поведение людей",
+    lead: "Создаю AI продукты с длительным опытом на стыке",
+    accent: "продуктового и поведенческого дизайна",
     tail: "",
-    cta: "ОБСУДИТЬ ПРОЕКТ",
   },
   agents: {
     eyebrow: "AI-агенты для бизнеса",
     lead: "Агенты, которые",
     accent: "держат",
     tail: "процессы",
-    cta: "ОБСУДИТЬ АГЕНТА",
   },
 } satisfies Record<
   Variant,
-  { eyebrow: string; lead: string; accent: string; tail: string; cta: string }
+  { eyebrow: string; lead: string; accent: string; tail: string }
 >;
 
 function Hero({ variant }: { variant: Variant }) {
@@ -105,14 +101,16 @@ function Hero({ variant }: { variant: Variant }) {
               </span>
             </a>
           ) : null}
-          <div className="mt-[6px] flex flex-wrap gap-[10px]">
-            <a
-              href="#contact"
-              className="bg-[#0a0a0a] px-10 py-4 text-[9px] font-bold leading-none tracking-[.24em] text-white transition-colors duration-[250ms] hover:bg-[#00e37a] hover:text-[#0a0a0a]"
-            >
-              {t.cta}
-            </a>
-          </div>
+          {variant === "agents" && (
+            <div className="mt-[6px] flex flex-wrap gap-[10px]">
+              <a
+                href="#contact"
+                className="bg-[#0a0a0a] px-10 py-4 text-[9px] font-bold leading-none tracking-[.24em] text-white transition-colors duration-[250ms] hover:bg-[#00e37a] hover:text-[#0a0a0a]"
+              >
+                ОБСУДИТЬ АГЕНТА
+              </a>
+            </div>
+          )}
         </div>
       </div>
     </header>
@@ -311,27 +309,6 @@ function Team() {
 }
 
 /** «Мой подход» на главной: Companion + Co-pilot из кейса Collaborative Care. */
-function Approach() {
-  const flows = getStudioCaseBySlug("collaborative-care")?.flows ?? [];
-  return (
-    <section id="approach" className={`flex flex-col gap-12 bg-[#f1f1f1] py-[100px] ${shell}`}>
-      <div className="flex flex-col gap-6">
-        <SectionTitle eyebrow="Мой подход" title="Behavioral Change Design" />
-        <p className="m-0 max-w-[62ch] text-[14px] leading-[1.9] text-pretty text-[#2a2a2a]">
-          Дизайн изменения поведения (Behavioral Change Design) — это
-          междисциплинарный подход на стыке поведенческой науки, UX-дизайна и
-          продуктового менеджмента. Он изучает, как с
-          помощью проектирования цифровой среды и
-          пользовательских сценариев помогать людям менять привычки, принимать
-          более выгодные для них решения и совершать целевые действия без
-          жёсткого принуждения.
-        </p>
-      </div>
-      <StudioCaseFlows flows={flows} />
-    </section>
-  );
-}
-
 function Contact() {
   return (
     <section
@@ -490,8 +467,7 @@ export function StudioBusinessPage({
         {SHOW_SMART ? <Smart /> : null}
         {SHOW_TEAM ? <Team /> : null}
         {variant === "home" ? <FounderSection /> : null}
-        {variant === "home" ? <Approach /> : null}
-        <StudioPortfolio only={variant === "agents" ? "business" : "health"} />
+        {variant === "agents" && <StudioPortfolio only="business" />}
         {variant === "agents" ? <AgentsDemo /> : <Contact />}
       </main>
       <MetaSiteFooter wide />

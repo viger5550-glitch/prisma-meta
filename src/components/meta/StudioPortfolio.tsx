@@ -18,6 +18,8 @@ import {
   SectionTitle,
   VIOLET,
   lift,
+  linkedCardDetails,
+  linkedCardInteraction,
   serif,
   shell,
 } from "@/components/meta/studioUi";
@@ -107,7 +109,7 @@ export function CaseCard({
           </div>
         ) : null}
         {item.href ? (
-          <span className="mt-auto pt-2 text-[9px] font-bold leading-none tracking-[.24em]">
+          <span className={linkedCardDetails}>
             ПОДРОБНЕЕ →
           </span>
         ) : null}
@@ -115,13 +117,13 @@ export function CaseCard({
     </>
   );
 
-  const base = `flex flex-col border-b-[3px] border-transparent text-[#0a0a0a] ${onWhite ? "bg-[#F2F2F2]" : "bg-white"}`;
-  if (!item.href) return <div className={base}>{body}</div>;
+  const base = `flex flex-col text-[#0a0a0a] ${onWhite ? "bg-[#F2F2F2]" : "bg-white"}`;
+  if (!item.href) return <div className={`${base} border-b-[3px] border-transparent`}>{body}</div>;
 
   return (
     <Link
       href={item.href}
-      className={`${base} ${lift} hover:-translate-y-2 hover:border-[#00e37a] hover:shadow-[0_24px_48px_rgba(0,0,0,.10)]`}
+      className={`${base} ${linkedCardInteraction}`}
     >
       {body}
     </Link>
@@ -240,7 +242,8 @@ const SHOW_METHOD = false;
 /** only — показать одно направление без вкладок (главная — Apps, /agents — Agents). */
 export function StudioPortfolio({
   only,
-}: { only?: StudioCase["category"] } = {}) {
+  containerClassName = shell,
+}: { only?: StudioCase["category"]; containerClassName?: string } = {}) {
   const [selected, setTab] = useState<StudioCaseTab>("all");
   const tab: StudioCaseTab = only ?? selected;
   const [group, setGroup] = useState<AgentGroupId>("process");
@@ -255,7 +258,7 @@ export function StudioPortfolio({
   return (
     <section
       id="portfolio"
-      className={`flex flex-col gap-12 py-[100px] ${only === "health" ? "bg-white" : ""} ${shell}`}
+      className={`flex flex-col gap-12 py-[100px] ${only === "health" ? "bg-white" : ""} ${containerClassName}`}
     >
       {only === "business" ? (
         <SectionTitle

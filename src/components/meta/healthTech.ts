@@ -39,21 +39,18 @@ export const HEALTH_WHY: { title: string; text: string; dark?: boolean }[] = [
   },
 ];
 
-/** Карточка Collaborative Care в портфолио главной. Скрыта, см. docs/hidden-blocks.md; страница /cases/collaborative-care работает. */
-const SHOW_COLLABORATIVE_CARE = false;
-
-/** Портфолио Apps на главной. */
+/** Портфолио Apps. */
 export const HEALTH_CASES: StudioCase[] = [
-  ...(SHOW_COLLABORATIVE_CARE ? [{
+  {
     category: "health",
-    direction: "Health",
-    word: "Collaborative Care",
+    direction: "Health · Wellbeing",
+    word: "Care platform",
     tags: "Companion app + Co-pilot",
     audience: "Для авторов программ, коучей и терапевтов, которые ведут людей к изменениям",
-    title: "Collaborative Care",
+    title: "Care platform",
     text: "Два AI-помощника на одной базе данных: companion ведёт участника по вашей программе, co-pilot показывает вам динамику и сигналы.",
     href: "/cases/collaborative-care",
-  } satisfies StudioCase] : []),
+  },
   {
     category: "health",
     direction: "Health",

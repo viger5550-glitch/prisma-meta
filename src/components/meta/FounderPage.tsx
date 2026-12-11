@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import {
@@ -95,21 +96,13 @@ function Hero({ variant }: { variant: Variant }) {
 
 /** Текст «Опыт» в блоке основателя на главной (на /founder остаётся FOUNDER.about). */
 const FOUNDER_ABOUT_ME: ReactNode[] = [
-  "8 лет проектирую цифровые продукты. Оглядываясь назад, вижу: почти всегда я проектировала поведение, просто раньше это так не называлось.",
-  "В екоме делала рейтинги для селлеров — систему, которая показывает продавцу, где он сейчас, и подталкивает работать лучше.",
-  "Потом запустила свой челлендж для соло-фаундеров. Проводила людей через изменения в когорте и увидела, где именно они срываются.",
   <>
-    Сейчас делаю{" "}
-    <a
-      href="/foody"
-      className="border-b border-current text-[#0a0a0a] transition-colors hover:text-[#5a5ad6]"
-    >
-      Foody
-    </a>{" "}
-    — продукт длинного опыта для перехода к осознанному питанию в рамках
-    Сеченовского акселератора.
+    <em>Ex-Product Manager в компаниях Luxoft, IT One, Samocat.tech.</em>
   </>,
+  "Специализируюсь на продуктовом и поведенческом дизайне с применением AI: исследую механизмы удержания, вовлечения и изменения поведения. Развиваю собственные продукты и занимаюсь продуктовым консалтингом.",
 ];
+
+const SHOW_FOUNDER_PATH = false;
 
 /** Пункты «Как мы будем работать» в блоке основателя на главной. */
 const FOUNDER_PATH = [
@@ -143,8 +136,8 @@ export function FounderSection() {
     <section id="founder" className={`bg-white py-[100px] ${shell}`}>
       <div className="flex flex-col gap-12">
         <SectionTitle eyebrow="Product Architect" title={FOUNDER.name} />
-        <div className="grid items-start gap-x-[5vw] gap-y-10 md:grid-cols-[minmax(0,420px)_1fr]">
-          <div className="aspect-[4/5] w-full max-w-[420px] overflow-hidden bg-[#e2e2e2]">
+        <div className="grid items-start gap-x-10 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)]">
+          <div className="h-24 w-24 overflow-hidden rounded-full bg-[#e2e2e2] md:h-32 md:w-32">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={FOUNDER.photo}
@@ -167,7 +160,22 @@ export function FounderSection() {
                   {paragraph}
                 </p>
               ))}
+              <div className="mt-2 flex flex-wrap gap-[10px]">
+                <Link
+                  href="/portfolio"
+                  className="border border-[#0a0a0a] bg-transparent px-6 py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] transition-colors hover:border-[#00e37a] hover:bg-[#00e37a]"
+                >
+                  Мои проекты
+                </Link>
+                <Link
+                  href="/product-consulting"
+                  className="border border-[#0a0a0a] bg-transparent px-6 py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] transition-colors hover:border-[#5a5ad6] hover:bg-[#5a5ad6] hover:text-white"
+                >
+                  Продуктовый консалтинг
+                </Link>
+              </div>
             </div>
+            {SHOW_FOUNDER_PATH && (
             <div className="flex max-w-[60ch] flex-col gap-4">
               <span className={`text-[22px] italic leading-[1.15] ${serif}`}>
                 Как мы будем работать
@@ -194,6 +202,7 @@ export function FounderSection() {
                 ))}
               </ol>
             </div>
+            )}
           </div>
         </div>
       </div>

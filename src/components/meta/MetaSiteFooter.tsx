@@ -2,9 +2,10 @@ import { shell as studioShell } from "./studioUi";
 
 const PRIVACY_URL = "https://knowledge.productodel.ru/legal/privacy";
 const OFFER_URL = "https://knowledge.productodel.ru/legal/offer";
-const SUPPORT_TG_URL = "https://t.me/vigerman";
+export const SUPPORT_TG_URL = "https://t.me/vigerman";
 const THREADS_URL = "https://www.threads.com/@viger_on?hl=ru";
 const CHANNEL_TG_URL = "https://t.me/viger_onn";
+const LINKEDIN_URL = "https://ru.linkedin.com/in/viktoria-german";
 
 const interSans = "font-[family-name:var(--font-manifest-inter),system-ui,sans-serif]";
 
@@ -75,6 +76,18 @@ export function MetaSiteFooter({ wide = false }: { wide?: boolean }) {
             className="text-zinc-500 hover:text-black"
           >
             <ThreadsIcon className="h-4 w-4" />
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn"
+            className="text-zinc-500 hover:text-black"
+          >
+            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
+              <circle cx="4.5" cy="4.5" r="2" />
+              <path d="M2.75 8h3.5v13h-3.5zM9 8h3.5v1.8A4.6 4.6 0 0 1 21 12.2V21h-3.5v-7.6a2.5 2.5 0 0 0-5 0V21H9z" />
+            </svg>
           </a>
         </div>
       </div>
