@@ -41,15 +41,6 @@ export function MetaSiteFooter({ wide = false }: { wide?: boolean }) {
       <div
         className={`flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between ${wide ? studioShell : "mx-auto max-w-[1280px] px-6 md:px-12 lg:px-[96px]"}`}
       >
-        <nav className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-500">
-          <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-black">
-            политика конфиденциальности
-          </a>
-          <a href={OFFER_URL} target="_blank" rel="noopener noreferrer" className="hover:text-black">
-            оферта
-          </a>
-        </nav>
-
         <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-500">
           <a
             href={SUPPORT_TG_URL}
@@ -90,6 +81,15 @@ export function MetaSiteFooter({ wide = false }: { wide?: boolean }) {
             </svg>
           </a>
         </div>
+
+        <nav className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-500">
+          <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-black">
+            политика конфиденциальности
+          </a>
+          <a href={OFFER_URL} target="_blank" rel="noopener noreferrer" className="hover:text-black">
+            оферта
+          </a>
+        </nav>
       </div>
     </footer>
   );
