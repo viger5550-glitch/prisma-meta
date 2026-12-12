@@ -140,10 +140,9 @@ export function FounderSection() {
           <div className="h-24 w-24 overflow-hidden rounded-full bg-[#e2e2e2] md:h-32 md:w-32">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src={FOUNDER.photo}
+              src="/avatar-vika.png"
               alt={FOUNDER.name}
-              className="block h-full w-full object-cover grayscale"
-              style={{ objectPosition: FOUNDER.objectPosition }}
+              className="block h-full w-full object-cover"
             />
           </div>
 
