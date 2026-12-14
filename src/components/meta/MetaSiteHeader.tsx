@@ -14,7 +14,7 @@ const NAV_ITEMS: { id: string; title: string; href: string }[] = [
   //   title: "Продуктовый консалтинг",
   //   href: "/product-consulting",
   // },
-  { id: "blog", title: "Блог", href: "https://www.prisma-knowledge.ru/" },
+  { id: "blog", title: "Мой блог", href: "https://www.prisma-knowledge.ru/" },
 ];
 
 const interSans = "font-[family-name:var(--font-manifest-inter),system-ui,sans-serif]";

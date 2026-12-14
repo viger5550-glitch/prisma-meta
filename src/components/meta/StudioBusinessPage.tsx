@@ -347,7 +347,7 @@ export function CheckupContact() {
         rel="noopener noreferrer"
         className="whitespace-nowrap bg-[#00e37a] px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-[#0a0a0a] transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-[#0a0a0a] hover:text-white"
       >
-        ЗАПИСАТЬСЯ НА РАЗБОР
+        ЗАПИСАТЬСЯ
       </a>
     </section>
   );

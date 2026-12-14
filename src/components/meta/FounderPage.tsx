@@ -130,9 +130,9 @@ const FOUNDER_PATH = [
 ];
 
 /** Блок основателя на главной: фото + имя и опыт. */
-export function FounderSection() {
+export function FounderSection({ footer }: { footer?: ReactNode } = {}) {
   return (
-    <section id="founder" className={`bg-white py-[100px] ${shell}`}>
+    <section id="founder" className={`bg-white pb-10 pt-[100px] ${shell}`}>
       <div className="flex flex-col gap-12">
         <SectionTitle eyebrow="Product Architect" title={FOUNDER.name} />
         <div className="grid items-start gap-x-10 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)]">
@@ -189,6 +189,7 @@ export function FounderSection() {
             )}
           </div>
         </div>
+        {footer}
       </div>
     </section>
   );

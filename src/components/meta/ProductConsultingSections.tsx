@@ -3,9 +3,9 @@ import { GREEN, VIOLET, SectionTitle, serif, shell } from "@/components/meta/stu
 
 const industries = [
   { label: "HealthTech", background: "#0a0a0a", color: "#fff" },
-  { label: "EdTech", background: VIOLET, color: "#fff" },
-  { label: "Wellness", background: GREEN, color: "#0a0a0a" },
-  { label: "Mental Health", background: "transparent", color: "#0a0a0a" },
+  { label: "EdTech", background: "#0a0a0a", color: "#fff" },
+  { label: "Wellness", background: "#0a0a0a", color: "#fff" },
+  { label: "Mental Health", background: "#0a0a0a", color: "#fff" },
 ];
 
 const tasks = [
@@ -124,25 +124,32 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
             </li>
           ))}
         </ul>
-        <div className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
-          {tasks.map(({ title, description }) => (
-            <div key={title}>
-              <h3 className={`m-0 flex items-start gap-4 text-[24px] leading-[1.15] tracking-[-0.02em] ${serif}`}>
-                <span aria-hidden className="mt-[0.35em] size-[7px] shrink-0 rounded-full bg-[#00e37a]" />
-                {title}
-              </h3>
-              <p className="mb-0 mt-3 max-w-[62ch] text-[17px] leading-[1.8] text-zinc-800">{description}</p>
-            </div>
-          ))}
-        </div>
       </StudioLandingIntro>
+
+      <section className="bg-white">
+        <div className={`${sectionSpacing} ${sectionContainer}`}>
+          <SectionTitle eyebrow="Проблемы" title="Как мы с ними работаем" />
+          <div className="mt-10 grid gap-5 md:grid-cols-2">
+            {tasks.map(({ title, description }, index) => (
+              <article
+                key={title}
+                className="h-full border-t-[3px] bg-white px-6 py-6"
+                style={{ borderColor: index % 2 === 0 ? GREEN : VIOLET }}
+              >
+                <h3 className={`m-0 flex items-start gap-3 text-[18px] leading-[1.2] tracking-[-0.01em] ${serif}`}>
+                  <span aria-hidden className="mt-[0.4em] size-[6px] shrink-0 rounded-full bg-[#0a0a0a]" />
+                  {title}
+                </h3>
+                <p className="mb-0 mt-3 max-w-[62ch] text-[12px] font-normal leading-[1.65] text-[#4a4a4a]">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
 
       <section className="border-t border-black/10 bg-white">
         <div className={`${sectionSpacing} ${sectionContainer}`}>
           <SectionTitle eyebrow="Форматы" title="Форматы сотрудничества" />
-          <p className="mt-6 max-w-[760px] text-[17px] leading-[1.8] text-zinc-800">
-            Три формата с разной глубиной погружения в продуктовую задачу.
-          </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <div className="flex flex-col bg-[#F2F2F2]">
               <FormatCover title="Консультации" number="01" label="Сессии" caption="Диагностика · гипотезы" />
