@@ -124,27 +124,24 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
             </li>
           ))}
         </ul>
-      </StudioLandingIntro>
-
-      <section className="bg-white">
-        <div className={`${sectionSpacing} ${sectionContainer}`}>
-          <SectionTitle title="С какими задачами работаю" />
-          <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-2">
-            {tasks.map(({ title, description }) => (
-              <div key={title} className="border-t border-black/15 pt-5">
-                <h3 className={`m-0 text-2xl ${serif}`}>{title}</h3>
-                <p className="mb-0 mt-3 max-w-[62ch] text-[14px] leading-[1.8] text-zinc-800">{description}</p>
-              </div>
-            ))}
-          </div>
+        <div className="mt-12 grid gap-x-10 gap-y-8 md:grid-cols-2">
+          {tasks.map(({ title, description }) => (
+            <div key={title}>
+              <h3 className={`m-0 flex items-start gap-4 text-[24px] leading-[1.15] tracking-[-0.02em] ${serif}`}>
+                <span aria-hidden className="mt-[0.18em] h-[0.85em] w-[3px] shrink-0 bg-[#0a0a0a]" />
+                {title}
+              </h3>
+              <p className="mb-0 mt-3 max-w-[62ch] text-[17px] leading-[1.8] text-zinc-800">{description}</p>
+            </div>
+          ))}
         </div>
-      </section>
+      </StudioLandingIntro>
 
       <section className="border-t border-black/10 bg-white">
         <div className={`${sectionSpacing} ${sectionContainer}`}>
           <SectionTitle eyebrow="Форматы" title="Форматы сотрудничества" />
           <p className="mt-6 max-w-[760px] text-[17px] leading-[1.8] text-zinc-800">
-            Три самостоятельных формата с разной глубиной погружения в продуктовую задачу.
+            Три формата с разной глубиной погружения в продуктовую задачу.
           </p>
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <div className="flex flex-col bg-[#F2F2F2]">
