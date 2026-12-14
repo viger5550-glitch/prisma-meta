@@ -11,6 +11,7 @@ export function StudioLandingIntro({
   id,
   compact = false,
   containerClassName = landingContainer,
+  backgroundClassName = "bg-[#F2F2F2]",
 }: {
   title: string;
   subtitle: string;
@@ -18,9 +19,10 @@ export function StudioLandingIntro({
   id?: string;
   compact?: boolean;
   containerClassName?: string;
+  backgroundClassName?: string;
 }) {
   return (
-    <section id={id} className="bg-[#F2F2F2]">
+    <section id={id} className={backgroundClassName}>
       <div className={`${compact ? "py-10 md:py-12" : "py-14 md:py-20 lg:py-24"} ${containerClassName}`}>
         <div className={`max-w-[760px] ${compact ? "min-h-[240px]" : ""}`}>
           <h1 className={`m-0 flex items-start gap-4 text-[clamp(32px,5vw,62px)] leading-[1.05] tracking-[-0.03em] ${serif}`}>

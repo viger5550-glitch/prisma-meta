@@ -113,6 +113,7 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
         subtitle="Специализация"
         compact={embedded}
         containerClassName={sectionContainer}
+        backgroundClassName="bg-white"
       >
         <p className="mt-5 text-[17px] leading-[1.8] text-zinc-800">
           Работаю с основателями и командами цифровых продуктов с длительным пользовательским опытом, в которых ценность продукта зависит от регулярных действий пользователя.
@@ -126,7 +127,7 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
         </ul>
       </StudioLandingIntro>
 
-      <section className="bg-white">
+      <section className="bg-[#F2F2F2]">
         <div className={`${sectionSpacing} ${sectionContainer}`}>
           <SectionTitle eyebrow="Проблемы" title="Как мы с ними работаем" />
           <div className="mt-10 grid gap-5 md:grid-cols-2">

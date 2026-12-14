@@ -244,7 +244,13 @@ export function StudioPortfolio({
   only,
   containerClassName = shell,
   compact = false,
-}: { only?: StudioCase["category"]; containerClassName?: string; compact?: boolean } = {}) {
+  backgroundClassName,
+}: {
+  only?: StudioCase["category"];
+  containerClassName?: string;
+  compact?: boolean;
+  backgroundClassName?: string;
+} = {}) {
   const [selected, setTab] = useState<StudioCaseTab>("all");
   const tab: StudioCaseTab = only ?? selected;
   const [group, setGroup] = useState<AgentGroupId>("process");
@@ -259,7 +265,7 @@ export function StudioPortfolio({
   return (
     <section
       id="portfolio"
-      className={`flex flex-col gap-12 ${compact ? "py-10 md:py-12" : "py-[100px]"} ${only === "health" ? "bg-white" : ""} ${containerClassName}`}
+      className={`flex flex-col gap-12 ${compact ? "py-10 md:py-12" : "py-[100px]"} ${backgroundClassName ?? (only === "health" ? "bg-white" : "")} ${containerClassName}`}
     >
       {only === "business" ? (
         <SectionTitle
