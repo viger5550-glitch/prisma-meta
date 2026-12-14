@@ -7,12 +7,13 @@ import { shell as studioShell } from "./studioUi";
 
 /** Меню шапки. На /founder ведёт ава в hero главной. */
 const NAV_ITEMS: { id: string; title: string; href: string }[] = [
-  { id: "portfolio", title: "Портфолио", href: "/portfolio" },
-  {
-    id: "product-consulting",
-    title: "Продуктовый консалтинг",
-    href: "/product-consulting",
-  },
+  // Архив: пункты сняты с показа 2026-12-14, вернуть при необходимости.
+  // { id: "portfolio", title: "Портфолио", href: "/portfolio" },
+  // {
+  //   id: "product-consulting",
+  //   title: "Продуктовый консалтинг",
+  //   href: "/product-consulting",
+  // },
   { id: "blog", title: "Блог", href: "https://www.prisma-knowledge.ru/" },
 ];
 

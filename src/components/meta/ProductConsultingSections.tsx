@@ -128,7 +128,7 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
           {tasks.map(({ title, description }) => (
             <div key={title}>
               <h3 className={`m-0 flex items-start gap-4 text-[24px] leading-[1.15] tracking-[-0.02em] ${serif}`}>
-                <span aria-hidden className="mt-[0.18em] h-[0.85em] w-[3px] shrink-0 bg-[#0a0a0a]" />
+                <span aria-hidden className="mt-[0.35em] size-[7px] shrink-0 rounded-full bg-[#00e37a]" />
                 {title}
               </h3>
               <p className="mb-0 mt-3 max-w-[62ch] text-[17px] leading-[1.8] text-zinc-800">{description}</p>
