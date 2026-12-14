@@ -10,9 +10,7 @@
 | Команда | Главная `/` | `SHOW_TEAM` в [StudioBusinessPage.tsx](../src/components/meta/StudioBusinessPage.tsx) | Блок команды (`Team`) | — |
 | «Мой метод» (Companion-app / Co-pilot, Behavioral Change Design) | Главная `/` | `SHOW_METHOD` в [StudioPortfolio.tsx](../src/components/meta/StudioPortfolio.tsx) | Компактные карточки, данные в `HEALTH_METHOD` ([healthTech.ts](../src/components/meta/healthTech.ts)); на его месте — «Портфолио» | 2026-11-11 |
 | Backstage продукта (Threads + «Задонатить») | `/foody` | `SHOW_BACKSTAGE` в [FoodyPage.tsx](../src/components/meta/FoodyPage.tsx) | Тёмная карточка в блоке «Статус продукта», ссылки `FOODY_THREADS_URL`, `FOODY_DONATE_URL` | 2026-11-11 |
-| Карточки Companion и Co-pilot | `/portfolio`, «Мой подход» | `SHOW_APPROACH_FLOWS` в [page.tsx](../src/app/portfolio/page.tsx) | Сценарии остаются в кейсе `/cases/collaborative-care` | 2026-12-11 |
+| Карточки Companion и Co-pilot | `/portfolio`, «Мой подход» | `SHOW_APPROACH_FLOWS` в [PortfolioSections.tsx](../src/components/meta/PortfolioSections.tsx) | Сценарии остаются в кейсе `/cases/collaborative-care` | 2026-12-11 |
 
 | «Как мы будем работать» | Главная `/`, блок основателя | `SHOW_FOUNDER_PATH` в [FounderPage.tsx](../src/components/meta/FounderPage.tsx) | Этапы работы из `FOUNDER_PATH` | 2026-12-11 |
-| «Чек-ап встреча» (30 минут · free, «Записаться на разбор») | Главная `/` | `SHOW_CHECKUP` в [StudioBusinessPage.tsx](../src/components/meta/StudioBusinessPage.tsx) | Секция `id="contact"` перед футером | 2026-12-11 |
-
 Когда скрываешь новый блок, добавь его в эту таблицу.

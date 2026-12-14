@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import {
@@ -131,7 +130,7 @@ const FOUNDER_PATH = [
 ];
 
 /** Блок основателя на главной: фото + имя и опыт. */
-export function FounderSection() {
+export function FounderSection({ navigation }: { navigation?: ReactNode } = {}) {
   return (
     <section id="founder" className={`bg-white py-[100px] ${shell}`}>
       <div className="flex flex-col gap-12">
@@ -159,20 +158,7 @@ export function FounderSection() {
                   {paragraph}
                 </p>
               ))}
-              <div className="mt-2 flex flex-wrap gap-[10px]">
-                <Link
-                  href="/portfolio"
-                  className="border border-[#0a0a0a] bg-transparent px-6 py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] transition-colors hover:border-[#00e37a] hover:bg-[#00e37a]"
-                >
-                  Мои проекты
-                </Link>
-                <Link
-                  href="/product-consulting"
-                  className="border border-[#0a0a0a] bg-transparent px-6 py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] transition-colors hover:border-[#5a5ad6] hover:bg-[#5a5ad6] hover:text-white"
-                >
-                  Продуктовый консалтинг
-                </Link>
-              </div>
+              {navigation}
             </div>
             {SHOW_FOUNDER_PATH && (
             <div className="flex max-w-[60ch] flex-col gap-4">

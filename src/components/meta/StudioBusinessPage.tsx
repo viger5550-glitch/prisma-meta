@@ -1,6 +1,8 @@
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
-import { FounderSection } from "@/components/meta/FounderPage";
+import { HomeProductTabs } from "@/components/meta/HomeProductTabs";
+import { PortfolioSections } from "@/components/meta/PortfolioSections";
+import { ProductConsultingSections } from "@/components/meta/ProductConsultingSections";
 import {
   AGENTS_FOUNDER,
   AGENTS_PAINS,
@@ -213,8 +215,8 @@ const SHOW_SMART = false;
 /** Бегущая строка под hero на главной временно скрыта — чтобы вернуть, поставить true. См. docs/hidden-blocks.md. */
 const SHOW_HOME_MARQUEE = false;
 
-/** Блок «Чек-ап встреча» (30 минут · free, записаться на разбор) на главной временно скрыт — чтобы вернуть, поставить true. См. docs/hidden-blocks.md. */
-const SHOW_CHECKUP = false;
+/** Единый CTA после продуктовых разделов главной; не входит в переключаемый контент. */
+const SHOW_CHECKUP = true;
 
 function Team() {
   return (
@@ -312,7 +314,7 @@ function Team() {
 }
 
 /** «Мой подход» на главной: Companion + Co-pilot из кейса Collaborative Care. */
-function Contact() {
+export function CheckupContact() {
   return (
     <section
       id="contact"
@@ -469,9 +471,14 @@ export function StudioBusinessPage({
         {variant === "agents" ? <AgentsPain /> : null}
         {SHOW_SMART ? <Smart /> : null}
         {SHOW_TEAM ? <Team /> : null}
-        {variant === "home" ? <FounderSection /> : null}
+        {variant === "home" ? (
+          <HomeProductTabs
+            consulting={<ProductConsultingSections embedded />}
+            projects={<PortfolioSections embedded />}
+          />
+        ) : null}
         {variant === "agents" && <StudioPortfolio only="business" />}
-        {variant === "agents" ? <AgentsDemo /> : SHOW_CHECKUP ? <Contact /> : null}
+        {variant === "agents" ? <AgentsDemo /> : SHOW_CHECKUP ? <CheckupContact /> : null}
       </main>
       <MetaSiteFooter wide />
     </div>

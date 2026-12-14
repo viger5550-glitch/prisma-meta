@@ -145,7 +145,7 @@ function CaseGrid({
   onWhite?: boolean;
 }) {
   return (
-    <div className="grid gap-6 [grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr))]">
+    <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
       {items.map(({ item }, i) => (
         <CaseCard
           key={item.title}
@@ -243,7 +243,8 @@ const SHOW_METHOD = false;
 export function StudioPortfolio({
   only,
   containerClassName = shell,
-}: { only?: StudioCase["category"]; containerClassName?: string } = {}) {
+  compact = false,
+}: { only?: StudioCase["category"]; containerClassName?: string; compact?: boolean } = {}) {
   const [selected, setTab] = useState<StudioCaseTab>("all");
   const tab: StudioCaseTab = only ?? selected;
   const [group, setGroup] = useState<AgentGroupId>("process");
@@ -258,7 +259,7 @@ export function StudioPortfolio({
   return (
     <section
       id="portfolio"
-      className={`flex flex-col gap-12 py-[100px] ${only === "health" ? "bg-white" : ""} ${containerClassName}`}
+      className={`flex flex-col gap-12 ${compact ? "py-10 md:py-12" : "py-[100px]"} ${only === "health" ? "bg-white" : ""} ${containerClassName}`}
     >
       {only === "business" ? (
         <SectionTitle
