@@ -5,6 +5,7 @@ import { getStudioCaseBySlug } from "@/components/meta/studioCases";
 import { GREEN, SectionTitle, VIOLET, serif, shell } from "@/components/meta/studioUi";
 
 const SHOW_APPROACH_FLOWS = false;
+const SHOW_CHANGE_SUPPORT = false;
 
 export function PortfolioSections({ embedded = false }: { embedded?: boolean } = {}) {
   const sectionContainer = embedded ? shell : landingContainer;
@@ -40,7 +41,7 @@ export function PortfolioSections({ embedded = false }: { embedded?: boolean } =
         </ul>
         {SHOW_APPROACH_FLOWS && <StudioCaseFlows flows={flows} />}
       </StudioLandingIntro>
-      <section className="bg-[#F2F2F2]">
+      {SHOW_CHANGE_SUPPORT && <section className="bg-[#F2F2F2]">
         <div className={`${sectionSpacing} ${sectionContainer}`}>
           <SectionTitle
             eyebrow="Продукты"
@@ -69,7 +70,7 @@ export function PortfolioSections({ embedded = false }: { embedded?: boolean } =
             </article>
           </div>
         </div>
-      </section>
+      </section>}
       <StudioPortfolio
         only="health"
         compact={embedded}
