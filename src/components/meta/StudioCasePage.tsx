@@ -50,7 +50,7 @@ function TeamBlock({ team }: { team: NonNullable<StudioCaseDetails["team"]> }) {
           className="grid gap-x-10 gap-y-5 bg-white px-8 py-7 sm:grid-cols-[140px_minmax(0,1fr)]"
         >
           <div className="flex flex-col items-start gap-3">
-            <div className="relative size-[96px] overflow-hidden rounded-[14px] bg-[#f1f1f1]">
+            <div className="relative size-[96px] overflow-hidden rounded-[14px] bg-[#F2F2F2]">
               <Image src={m.image} alt={m.name} fill unoptimized className="object-cover" />
             </div>
             <span className="text-[12px] font-medium leading-[1.4]">{m.name}</span>
@@ -131,7 +131,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
   }
   const sectionInsets = isApp ? landingBandInsets : shell;
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f1f1f1] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
       <MetaSiteHeader wide={!isApp} />
       <main className={`${studioFontVars} ${sans}`}>
         <header className={`flex flex-col gap-[26px] bg-white pb-[88px] pt-[72px] ${sectionInsets}`}>

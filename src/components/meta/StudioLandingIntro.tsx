@@ -4,6 +4,9 @@ import { serif } from "@/components/meta/studioUi";
 export const landingContainer = "mx-auto w-full max-w-[1280px] px-6 md:px-12 lg:px-[96px]";
 export const landingBandInsets = "px-6 md:px-12 lg:px-[max(96px,calc((100%_-_1088px)/2))]";
 
+/** Боковые поля серой секции-«ленты». Одна величина для интро и для соседних с ней секций. */
+export const BAND_INSETS = "md:mx-6 lg:mx-10";
+
 export function StudioLandingIntro({
   title,
   subtitle,
@@ -24,7 +27,7 @@ export function StudioLandingIntro({
   backgroundClassName?: string;
   band?: boolean;
 }) {
-  const bandInsets = band ? "md:mx-6 lg:mx-10" : "";
+  const bandInsets = band ? BAND_INSETS : "";
   return (
     <section id={id} className={backgroundClassName}>
       <div className={bandInsets}>

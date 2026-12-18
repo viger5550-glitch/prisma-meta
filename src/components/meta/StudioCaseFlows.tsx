@@ -73,7 +73,7 @@ function FlowCard({
         <span className={heading}>{open ? "Свернуть" : MORE_LABEL}</span>
         <span
           className={`flex size-7 shrink-0 items-center justify-center rounded-full text-[16px] leading-none transition-transform duration-300 ${
-            dark ? "bg-[#2a2a2a]" : "bg-[#f1f1f1]"
+            dark ? "bg-[#2a2a2a]" : "bg-[#F2F2F2]"
           } ${open ? "rotate-45" : ""}`}
         >
           +

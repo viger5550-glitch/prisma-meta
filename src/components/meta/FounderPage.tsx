@@ -266,7 +266,7 @@ export function FounderPage({
   variant = "studio",
 }: { variant?: Variant } = {}) {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f1f1f1] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
       <MetaSiteHeader wide />
       <main className={`${studioFontVars} ${sans}`}>
         <Hero variant={variant} />

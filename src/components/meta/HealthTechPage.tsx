@@ -145,7 +145,7 @@ function Contact() {
 /** Направление Health tech: hero, зачем компаньон, кейсы, рамки работы, CTA. */
 export function HealthTechPage() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f1f1f1] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
       <MetaSiteHeader wide />
       <main className={`${studioFontVars} ${sans}`}>
         <Hero />

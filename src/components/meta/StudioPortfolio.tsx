@@ -161,7 +161,7 @@ function CaseGrid({
 /** Тона компактных карточек главной — чередуются по порядку. Секция на главной белая, поэтому светлая карточка серая. */
 const COMPACT_TONES = [
   { bg: "#0a0a0a", fg: "#fff", muted: "rgba(255,255,255,.72)", accent: GREEN },
-  { bg: "#f1f1f1", fg: "#0a0a0a", muted: "#4a4a4a", accent: VIOLET },
+  { bg: "#F2F2F2", fg: "#0a0a0a", muted: "#4a4a4a", accent: VIOLET },
   { bg: VIOLET, fg: "#fff", muted: "rgba(255,255,255,.82)", accent: "#fff" },
 ] as const;
 

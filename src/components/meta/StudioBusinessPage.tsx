@@ -50,7 +50,7 @@ const HERO = {
 function Hero({ variant }: { variant: Variant }) {
   const t = HERO[variant];
   return (
-    <header className={`pb-24 pt-12 ${variant === "home" ? "bg-[#f1f1f1]" : "bg-white"} ${shell}`}>
+    <header className={`pb-24 pt-12 ${variant === "home" ? "bg-[#F2F2F2]" : "bg-white"} ${shell}`}>
       <div className="flex flex-col gap-[34px]">
         <div className="flex flex-col items-start gap-[22px]">
           <div className="flex items-center gap-[26px]">
@@ -184,7 +184,7 @@ function Smart() {
               </span>
               <span
                 className="text-[9.5px] font-semibold uppercase leading-[1.4] tracking-[.19em]"
-                style={{ color: item.dark ? "#f1f1f1" : VIOLET }}
+                style={{ color: item.dark ? "#F2F2F2" : VIOLET }}
               >
                 {item.label}
               </span>
@@ -245,7 +245,7 @@ function Team() {
                 style={{ objectPosition: member.objectPosition }}
               />
             </div>
-            <div className="flex flex-col gap-[6px] bg-[#f1f1f1] px-[22px] pt-6">
+            <div className="flex flex-col gap-[6px] bg-[#F2F2F2] px-[22px] pt-6">
               <span className="text-[11px] font-bold uppercase leading-[1.4] tracking-[.17em]">
                 {member.name}
               </span>
@@ -256,18 +256,18 @@ function Team() {
                 {member.role}
               </span>
             </div>
-            <div className="bg-[#f1f1f1] px-[22px] pt-4">
+            <div className="bg-[#F2F2F2] px-[22px] pt-4">
               <p className="m-0 text-[11.5px] leading-[1.75] text-pretty text-[#4a4a4a]">
                 {member.bio}
               </p>
             </div>
-            <div className="bg-[#f1f1f1] px-[22px] pt-4">
+            <div className="bg-[#F2F2F2] px-[22px] pt-4">
               <div className="flex flex-col gap-2 border-t border-[#e2e2e2] pt-4">
                 <span className={profileLabel}>В агентах отвечает за</span>
                 <p className={profileText}>{member.responsibility}</p>
               </div>
             </div>
-            <div className="self-start bg-[#f1f1f1] px-[22px] pb-[26px] pt-4">
+            <div className="self-start bg-[#F2F2F2] px-[22px] pb-[26px] pt-4">
               <details
                 name="studio-team"
                 className="group border-t border-[#e2e2e2]"
@@ -319,7 +319,7 @@ export function CheckupContact() {
   return (
     <section
       id="contact"
-      className={`flex flex-wrap items-center justify-between gap-8 bg-[#f1f1f1] py-[70px] ${shell}`}
+      className={`flex flex-wrap items-center justify-between gap-8 bg-[#F2F2F2] py-[70px] ${shell}`}
     >
       <a
         href={STUDIO_TG_URL}
@@ -447,7 +447,7 @@ export function StudioBusinessPage({
   variant = "home",
 }: { variant?: Variant } = {}) {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f1f1f1] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
       <MetaSiteHeader wide />
       <main className={`${studioFontVars} ${sans}`}>
         <Hero variant={variant} />

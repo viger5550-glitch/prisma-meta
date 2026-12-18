@@ -79,7 +79,7 @@ function PhaseRow({ label, text, last }: { label: string; text: string; last?: b
 /** Лендинг продукта Foody: проблема, аудитория, четыре фазы, инструменты, статус разработки. */
 export function FoodyPage() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#f1f1f1] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
       <MetaSiteHeader wide />
       <main className={`${studioFontVars} ${sans}`}>
         <section className={`flex flex-col items-start gap-6 bg-white pb-[100px] pt-[70px] ${shell}`}>
@@ -98,7 +98,7 @@ export function FoodyPage() {
           </div>
           <p className="m-0 max-w-[66ch] text-[12.5px] leading-[1.9] text-pretty text-[#4a4a4a]">{FOODY_HERO.lead}</p>
           <div className="mt-[22px] flex flex-wrap gap-3">
-            <a href="#approach" className={`${btn} border border-[#0a0a0a] text-[#0a0a0a] hover:bg-[#f1f1f1]`}>
+            <a href="#approach" className={`${btn} border border-[#0a0a0a] text-[#0a0a0a] hover:bg-[#F2F2F2]`}>
               Как работает программа
             </a>
           </div>
@@ -155,7 +155,7 @@ export function FoodyPage() {
 
         <section className={`flex flex-col gap-[22px] bg-white py-[76px] ${shell}`}>
           <SectionHead eyebrow="Инструменты приложения" title="Обучение через действие" />
-          <NumberedCards items={FOODY_TOOLS} cardBg="bg-[#f1f1f1]" />
+          <NumberedCards items={FOODY_TOOLS} cardBg="bg-[#F2F2F2]" />
         </section>
 
         <section id="status" className={`flex scroll-mt-24 flex-col gap-[22px] pb-[90px] pt-[76px] ${shell}`}>

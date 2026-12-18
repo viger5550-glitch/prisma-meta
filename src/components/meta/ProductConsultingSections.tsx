@@ -1,4 +1,4 @@
-import { StudioLandingIntro, landingContainer as container } from "@/components/meta/StudioLandingIntro";
+import { StudioLandingIntro, BAND_INSETS, landingContainer as container } from "@/components/meta/StudioLandingIntro";
 import { GREEN, VIOLET, SectionTitle, serif, shell } from "@/components/meta/studioUi";
 
 /** Блок «Проблемы / Как мы с ними работаем» скрыт (см. docs/hidden-blocks.md). */
@@ -152,9 +152,10 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
         </div>
       </section>}
 
-      <section className="border-t border-black/10 bg-white">
-        <div className={`${sectionSpacing} ${sectionContainer}`}>
-          <SectionTitle eyebrow="Форматы" title="Форматы сотрудничества" />
+      <div className={BAND_INSETS}>
+        <section className="border-t border-black/10 bg-white">
+          <div className={`${sectionSpacing} ${sectionContainer}`}>
+            <SectionTitle eyebrow="Форматы" title="Форматы сотрудничества" />
           <div className="mt-10 grid gap-6 md:grid-cols-3">
             <div className="flex flex-col bg-[#F2F2F2]">
               <FormatCover title="Консультации" number="01" label="Сессии" caption="Диагностика · гипотезы" />
@@ -188,8 +189,9 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
               </div>
             ))}
           </div>
-        </div>
-      </section>
+          </div>
+        </section>
+      </div>
     </>
   );
 }

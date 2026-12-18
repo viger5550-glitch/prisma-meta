@@ -70,7 +70,7 @@ export function HomeCatalogCover({
   id: HomeOffer["id"];
   variant: HomeOffer["variant"];
 }) {
-  const bg = variant === "dark" ? "bg-[#141414]" : "bg-[#f1f1f1]";
+  const bg = variant === "dark" ? "bg-[#141414]" : "bg-[#F2F2F2]";
 
   return (
     <div className={`aspect-square w-full overflow-hidden ${bg}`}>

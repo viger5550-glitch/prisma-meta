@@ -26,7 +26,7 @@ export function StudioHeroCards({ cards }: { cards: [StudioHeroCard, StudioHeroC
   return (
     <div className={`relative w-full max-w-[480px] justify-self-center ${third ? "h-[500px]" : "h-[360px]"}`}>
       <article
-        className={`${card} left-0 top-[10px] z-[1] -rotate-6 bg-[#f1f1f1] hover:shadow-[0_24px_48px_rgba(0,0,0,.12)]`}
+        className={`${card} left-0 top-[10px] z-[1] -rotate-6 bg-[#F2F2F2] hover:shadow-[0_24px_48px_rgba(0,0,0,.12)]`}
       >
         <span className="text-[9px] font-semibold uppercase leading-[1.4] tracking-[.2em]" style={{ color: VIOLET }}>
           {first.tag}
@@ -41,7 +41,7 @@ export function StudioHeroCards({ cards }: { cards: [StudioHeroCard, StudioHeroC
         className={`${card} right-0 top-[130px] z-[2] rotate-[4deg] bg-[#0a0a0a] text-white shadow-[0_20px_44px_rgba(0,0,0,.16)] hover:shadow-[0_30px_60px_rgba(0,0,0,.24)]`}
       >
         <div className="flex items-center justify-between gap-[10px]">
-          <span className="text-[9px] font-semibold uppercase leading-[1.4] tracking-[.2em] text-[#f1f1f1]">
+          <span className="text-[9px] font-semibold uppercase leading-[1.4] tracking-[.2em] text-[#F2F2F2]">
             {second.tag}
           </span>
           {second.live ? (
