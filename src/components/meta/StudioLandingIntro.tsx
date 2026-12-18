@@ -4,8 +4,8 @@ import { serif } from "@/components/meta/studioUi";
 export const landingContainer = "mx-auto w-full max-w-[1280px] px-6 md:px-12 lg:px-[96px]";
 export const landingBandInsets = "px-6 md:px-12 lg:px-[max(96px,calc((100%_-_1088px)/2))]";
 
-/** Боковые поля серой секции-«ленты». Одна величина для интро и для соседних с ней секций. */
-export const BAND_INSETS = "md:mx-6 lg:mx-10";
+/** Боковые поля серой секции-«ленты» на главной: совпадают с краями карточек. */
+export const BAND_INSETS = "mx-6 md:mx-[6vw]";
 
 export function StudioLandingIntro({
   title,
@@ -27,11 +27,16 @@ export function StudioLandingIntro({
   backgroundClassName?: string;
   band?: boolean;
 }) {
-  const bandInsets = band ? BAND_INSETS : "";
+  const bandFrame = band
+    ? compact
+      ? BAND_INSETS
+      : "mx-auto w-full max-w-[1280px]"
+    : "";
+  const contentContainer = band && compact ? "px-6 md:px-10" : containerClassName;
   return (
-    <section id={id} className={backgroundClassName}>
-      <div className={bandInsets}>
-        <div className={`${compact ? "py-10 md:py-12" : "py-14 md:py-20 lg:py-24"} ${containerClassName}`}>
+    <section id={id} className={band ? "bg-white" : backgroundClassName}>
+      <div className={`${bandFrame} ${band ? backgroundClassName : ""}`}>
+        <div className={`${compact ? "py-10 md:py-12" : "py-14 md:py-20 lg:py-24"} ${contentContainer}`}>
           <div className={`max-w-[760px] ${compact ? "min-h-[240px]" : ""}`}>
             <h1 className={`m-0 flex items-start gap-4 text-[clamp(32px,5vw,62px)] leading-[1.05] tracking-[-0.03em] ${serif}`}>
               <span aria-hidden className="mt-[0.1em] h-[0.9em] w-[3px] shrink-0 bg-[#0a0a0a]" />

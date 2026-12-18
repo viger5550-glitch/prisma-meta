@@ -316,7 +316,7 @@ function Team() {
 /** Финальный CTA на главной, /portfolio и /product-consulting: кнопка «Обсудить проект» со ссылкой на Telegram. */
 export function CheckupContact() {
   return (
-    <section id="contact" className={`flex justify-center py-[70px] ${shell}`}>
+    <section id="contact" className={`flex justify-end py-[70px] ${shell}`}>
       <a
         href={STUDIO_TG_URL}
         target="_blank"
