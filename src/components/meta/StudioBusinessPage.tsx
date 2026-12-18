@@ -1,6 +1,7 @@
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import { HomeProductTabs } from "@/components/meta/HomeProductTabs";
+import { PortfolioSections } from "@/components/meta/PortfolioSections";
 import { ProductConsultingSections } from "@/components/meta/ProductConsultingSections";
 import {
   AGENTS_FOUNDER,
@@ -312,7 +313,7 @@ function Team() {
   );
 }
 
-/** Финальный CTA на главной, /portfolio и /consulting: кнопка «Обсудить проект» со ссылкой на Telegram. */
+/** Финальный CTA на главной, /portfolio и /product-consulting: кнопка «Обсудить проект» со ссылкой на Telegram. */
 export function CheckupContact() {
   return (
     <section id="contact" className={`flex justify-center py-[70px] ${shell}`}>
@@ -447,7 +448,10 @@ export function StudioBusinessPage({
         {SHOW_SMART ? <Smart /> : null}
         {SHOW_TEAM ? <Team /> : null}
         {variant === "home" ? (
-          <HomeProductTabs consulting={<ProductConsultingSections embedded />} />
+          <HomeProductTabs
+            consulting={<ProductConsultingSections embedded />}
+            projects={<PortfolioSections embedded />}
+          />
         ) : null}
         {variant === "agents" && <StudioPortfolio only="business" />}
         {variant === "agents" ? <AgentsDemo /> : SHOW_CHECKUP ? <CheckupContact /> : null}

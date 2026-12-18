@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const tabs = [
-  { id: "consulting", label: "Продуктовый консалтинг", href: "/consulting" },
+  { id: "consulting", label: "Продуктовый консалтинг", href: "/product-consulting" },
   { id: "projects", label: "Мои продукты", href: "/portfolio" },
 ] as const;
 
@@ -10,10 +10,7 @@ export type ProductTabId = (typeof tabs)[number]["id"];
 const tabClass =
   "-mb-px px-[22px] pt-[13px] pb-[14px] text-[8.5px] font-bold uppercase leading-none tracking-[.22em] transition-colors duration-[250ms]";
 
-/**
- * Вкладки-папки над серой лентой раздела: «Продуктовый консалтинг» → /consulting,
- * «Мои продукты» → /portfolio. Активная — чёрная некликабельная, соседняя — ссылка.
- */
+/** Вкладки-папки между продуктовыми разделами сайта. */
 export function ProductTabs({ active }: { active: ProductTabId }) {
   return (
     <div className="flex flex-wrap gap-[10px]" aria-label="Разделы Виктории Герман">
