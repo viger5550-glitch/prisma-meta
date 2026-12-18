@@ -1,6 +1,9 @@
 import { StudioLandingIntro, landingContainer as container } from "@/components/meta/StudioLandingIntro";
 import { GREEN, VIOLET, SectionTitle, serif, shell } from "@/components/meta/studioUi";
 
+/** Блок «Проблемы / Как мы с ними работаем» скрыт (см. docs/hidden-blocks.md). */
+const SHOW_PROBLEMS = false;
+
 const industries = [
   { label: "HealthTech", background: "#0a0a0a", color: "#fff" },
   { label: "EdTech", background: "#0a0a0a", color: "#fff" },
@@ -112,8 +115,9 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
         title="Продуктовый консалтинг"
         subtitle="Специализация"
         compact={embedded}
+        band
         containerClassName={sectionContainer}
-        backgroundClassName="bg-white"
+        backgroundClassName="bg-[#F2F2F2]"
       >
         <p className="mt-5 text-[17px] leading-[1.8] text-zinc-800">
           Работаю с основателями и командами цифровых продуктов с длительным пользовательским опытом, в которых ценность продукта зависит от регулярных действий пользователя.
@@ -127,7 +131,7 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
         </ul>
       </StudioLandingIntro>
 
-      <section className="bg-[#F2F2F2]">
+      {SHOW_PROBLEMS && <section className="bg-[#F2F2F2]">
         <div className={`${sectionSpacing} ${sectionContainer}`}>
           <SectionTitle eyebrow="Проблемы" title="Как мы с ними работаем" />
           <div className="mt-10 grid gap-5 md:grid-cols-2">
@@ -146,7 +150,7 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
             ))}
           </div>
         </div>
-      </section>
+      </section>}
 
       <section className="border-t border-black/10 bg-white">
         <div className={`${sectionSpacing} ${sectionContainer}`}>

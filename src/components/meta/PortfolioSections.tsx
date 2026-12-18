@@ -18,8 +18,9 @@ export function PortfolioSections({ embedded = false }: { embedded?: boolean } =
         title="Мои проекты"
         subtitle="Портфолио"
         compact={embedded}
+        band
         containerClassName={sectionContainer}
-        backgroundClassName="bg-white"
+        backgroundClassName="bg-[#F2F2F2]"
       >
         <p className="mt-5 text-[17px] leading-[1.8] text-zinc-800">
           В проектировании продуктов использую подход дизайн изменения

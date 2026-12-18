@@ -77,40 +77,57 @@ function TeamBlock({ team }: { team: NonNullable<StudioCaseDetails["team"]> }) {
   );
 }
 
-/** Страница агента-товара: галерея, «Знакомо?», почему обычные способы не работают, как работает агент, что вы получаете, что изменится, цена. */
-export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
-  const isApp = item.kind === "app";
-  if (isApp) {
-    return (
-      <PortfolioCaseSummary
-        title={getCaseHeading(item.slug, item.title)}
-        problem={
-          <>
-            {item.problem.map((text) => <p key={text}>{text}</p>)}
-            <ul className="list-disc space-y-2 pl-5">
+/** Страница кейса Apps: две плашки — «Проблема» (серая) и «Решение» (чёрная с зелёным акцентом). */
+export function PortfolioCaseSummaryView({ item }: { item: StudioCaseDetails }) {
+  return (
+    <PortfolioCaseSummary
+      title={getCaseHeading(item.slug, item.title)}
+      audience={item.audience}
+      problem={
+        <>
+          {item.problem.map((text) => <p key={text} className="m-0">{text}</p>)}
+          {item.tried.length > 0 && (
+            <ul className="m-0 list-disc space-y-2 pl-5">
               {item.tried.map(({ title, text }) => (
                 <li key={title}><strong>{title}</strong> — {text}</li>
               ))}
             </ul>
-          </>
-        }
-        solution={
-          <>
-            <p>{item.solution}</p>
-            <ul className="list-disc space-y-2 pl-5">
-              {item.flows.map(({ title, text }) => (
-                <li key={title}><strong>{title}</strong> — {text}</li>
+          )}
+        </>
+      }
+      solution={
+        <>
+          <p className="m-0">{item.solution}</p>
+          {item.benefits && (
+            <dl className="m-0 space-y-3">
+              {item.benefits.map(({ audience, items }) => (
+                <div key={audience}>
+                  <dt className="font-semibold text-white">{audience}:</dt>
+                  <dd className="m-0">
+                    <ul className="m-0 list-disc space-y-1 pl-5">
+                      {items.map((text) => <li key={text}>{text}</li>)}
+                    </ul>
+                  </dd>
+                </div>
               ))}
-            </ul>
-            {item.tryUrl && (
-              <a href={item.tryUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-[#0a0a0a] px-6 py-3 font-semibold text-white hover:bg-zinc-800">
-                Попробовать →
-              </a>
-            )}
-          </>
-        }
-      />
-    );
+            </dl>
+          )}
+          {item.tryUrl && (
+            <a href={item.tryUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-[#0a0a0a] px-6 py-3 font-semibold text-white hover:bg-zinc-800">
+              Попробовать →
+            </a>
+          )}
+        </>
+      }
+    />
+  );
+}
+
+/** Страница агента-товара: галерея, «Знакомо?», почему обычные способы не работают, как работает агент, что вы получаете, что изменится, цена. */
+export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
+  const isApp = item.kind === "app";
+  if (isApp) {
+    return <PortfolioCaseSummaryView item={item} />;
   }
   const sectionInsets = isApp ? landingBandInsets : shell;
   return (

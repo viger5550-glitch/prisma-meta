@@ -313,41 +313,29 @@ function Team() {
   );
 }
 
-/** «Мой подход» на главной: Companion + Co-pilot из кейса Collaborative Care. */
+/** Финальный CTA на главной, /portfolio и /product-consulting: кнопка «Обсудить проект» и ссылка на Telegram. */
 export function CheckupContact() {
+  const tgLabel = STUDIO_TG_URL.replace("https://", "");
   return (
     <section
       id="contact"
-      className={`flex flex-wrap items-center justify-between gap-10 bg-[#f1f1f1] py-[90px] ${shell}`}
+      className={`flex flex-wrap items-center justify-between gap-8 bg-[#f1f1f1] py-[70px] ${shell}`}
     >
-      <div className="flex flex-col gap-6">
-        <SectionTitle
-          eyebrow="Чек-ап встреча"
-          title="Где ваши клиенты сходят с пути"
-        />
-        <div className="flex items-baseline gap-[10px]">
-          <span
-            className="text-[72px] font-light leading-none"
-            style={{ boxShadow: `inset 0 -.18em 0 ${GREEN}` }}
-          >
-            30
-          </span>
-          <span className="text-[10px] font-medium leading-none tracking-[.05em] text-[#8a8a8a]">
-            минут · free
-          </span>
-        </div>
-        <p className="m-0 max-w-[46ch] text-[12px] leading-[1.8] text-pretty text-[#4a4a4a]">
-          Вместе посмотрим на путь клиента в вашем продукте и найдём, где можно
-          этот путь пересобрать, чтобы усилить.
-        </p>
-      </div>
       <a
         href={STUDIO_TG_URL}
         target="_blank"
         rel="noopener noreferrer"
         className="whitespace-nowrap bg-[#00e37a] px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-[#0a0a0a] transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-[#0a0a0a] hover:text-white"
       >
-        ЗАПИСАТЬСЯ
+        ОБСУДИТЬ ПРОЕКТ
+      </a>
+      <a
+        href={STUDIO_TG_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-[12px] font-medium tracking-[.05em] text-[#0a0a0a] underline decoration-[1px] underline-offset-[6px] hover:opacity-70"
+      >
+        {tgLabel}
       </a>
     </section>
   );
