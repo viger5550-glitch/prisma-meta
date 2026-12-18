@@ -15,7 +15,7 @@ export function PortfolioSections({ embedded = false }: { embedded?: boolean } =
   return (
     <>
       <StudioLandingIntro
-        title="Мои проекты"
+        title="Мои продукты"
         subtitle="Портфолио"
         compact={embedded}
         band

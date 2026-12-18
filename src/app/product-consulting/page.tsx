@@ -1,29 +1,6 @@
-import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
-import { ManifestFontVars } from "@/components/meta/ManifestFontVars";
-import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
-import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
-import { ProductConsultingSections } from "@/components/meta/ProductConsultingSections";
-import { CheckupContact } from "@/components/meta/StudioBusinessPage";
-import { studioFontVars } from "@/components/meta/studioFonts";
-import { sans } from "@/components/meta/studioUi";
-
-export const metadata: Metadata = {
-  title: "Продуктовый консалтинг | PRISMA",
-  description: "Продуктовый консалтинг для команд и основателей цифровых продуктов с длительным пользовательским опытом.",
-};
-
-export default function ProductConsultingPage() {
-  return (
-    <ManifestFontVars>
-      <div className="flex min-h-screen flex-col bg-white text-[#0a0a0a]">
-        <MetaSiteHeader />
-        <main className={`flex-1 ${studioFontVars} ${sans}`}>
-          <ProductConsultingSections />
-          <CheckupContact />
-        </main>
-        <MetaSiteFooter />
-      </div>
-    </ManifestFontVars>
-  );
+/** Раздел консалтинга переехал на /consulting. */
+export default function ProductConsultingRoute() {
+  redirect("/consulting");
 }

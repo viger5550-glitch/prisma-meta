@@ -1,7 +1,6 @@
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import { HomeProductTabs } from "@/components/meta/HomeProductTabs";
-import { PortfolioSections } from "@/components/meta/PortfolioSections";
 import { ProductConsultingSections } from "@/components/meta/ProductConsultingSections";
 import {
   AGENTS_FOUNDER,
@@ -313,14 +312,10 @@ function Team() {
   );
 }
 
-/** Финальный CTA на главной, /portfolio и /product-consulting: кнопка «Обсудить проект» и ссылка на Telegram. */
+/** Финальный CTA на главной, /portfolio и /consulting: кнопка «Обсудить проект» со ссылкой на Telegram. */
 export function CheckupContact() {
-  const tgLabel = STUDIO_TG_URL.replace("https://", "");
   return (
-    <section
-      id="contact"
-      className={`flex flex-wrap items-center justify-between gap-8 bg-[#F2F2F2] py-[70px] ${shell}`}
-    >
+    <section id="contact" className={`flex justify-center py-[70px] ${shell}`}>
       <a
         href={STUDIO_TG_URL}
         target="_blank"
@@ -328,14 +323,6 @@ export function CheckupContact() {
         className="whitespace-nowrap bg-[#00e37a] px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-[#0a0a0a] transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-[#0a0a0a] hover:text-white"
       >
         ОБСУДИТЬ ПРОЕКТ
-      </a>
-      <a
-        href={STUDIO_TG_URL}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[12px] font-medium tracking-[.05em] text-[#0a0a0a] underline decoration-[1px] underline-offset-[6px] hover:opacity-70"
-      >
-        {tgLabel}
       </a>
     </section>
   );
@@ -447,7 +434,7 @@ export function StudioBusinessPage({
   variant = "home",
 }: { variant?: Variant } = {}) {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-white text-[#0a0a0a] antialiased">
       <MetaSiteHeader wide />
       <main className={`${studioFontVars} ${sans}`}>
         <Hero variant={variant} />
@@ -460,10 +447,7 @@ export function StudioBusinessPage({
         {SHOW_SMART ? <Smart /> : null}
         {SHOW_TEAM ? <Team /> : null}
         {variant === "home" ? (
-          <HomeProductTabs
-            consulting={<ProductConsultingSections embedded />}
-            projects={<PortfolioSections embedded />}
-          />
+          <HomeProductTabs consulting={<ProductConsultingSections embedded />} />
         ) : null}
         {variant === "agents" && <StudioPortfolio only="business" />}
         {variant === "agents" ? <AgentsDemo /> : SHOW_CHECKUP ? <CheckupContact /> : null}

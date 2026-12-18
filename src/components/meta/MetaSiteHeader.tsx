@@ -12,7 +12,7 @@ const NAV_ITEMS: { id: string; title: string; href: string }[] = [
   // {
   //   id: "product-consulting",
   //   title: "Продуктовый консалтинг",
-  //   href: "/product-consulting",
+  //   href: "/consulting",
   // },
   { id: "blog", title: "Мой блог", href: "https://www.prisma-knowledge.ru/" },
 ];
