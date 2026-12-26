@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { GREEN } from "./studioUi";
 import Link from "next/link";
+import { GREEN } from "./studioUi";
 import type { HomeProductTab } from "./HomeProductTabs";
 import { HEALTH_CASES } from "./healthTech";
 import { consultationFeatures, projectFormats } from "./ProductConsultingSections";
 
 type Story = {
+  discussionUrl?: string;
+  projectUrl?: string;
   audience: string;
   problem: string;
   solution: string;
@@ -17,7 +19,7 @@ type Pin = Story & {
   title: string;
   description: string;
   src: string;
-  href?: string;
+  productPath?: string;
   status?: string;
   price?: string;
   steps?: string[];
@@ -69,18 +71,23 @@ const stories: Record<string, Story> = {
     benefit: "К встрече у специалиста уже есть история действий участника и вопросы для обсуждения.",
   },
   "/foody": {
+    discussionUrl: "https://t.me/m/FNfzJYxNMGQy",
+    projectUrl: "/foody",
     audience: "Для тех, кто хочет наладить отношения с едой без диет и срывов.",
     problem: "В момент сильной тяги к еде сложно вспомнить, как действовать. Подсчёт калорий добавляет нагрузку.",
     solution: "В приложении можно выбрать одно небольшое действие на день и получить подсказку в трудный момент.",
     benefit: "Пользователь может практиковать новые привычки без ежедневного взвешивания и подсчёта калорий.",
   },
   "/cases/solo-tracker": {
+    discussionUrl: "https://t.me/m/HKw3IuzQZTg6",
     audience: "Для авторов курсов и программ, ведущих групп и сообществ.",
     problem: "В общем чате теряются отчёты. Участники идут с разной скоростью, и ведущему трудно уследить за каждым.",
     solution: "Бот собирает отчёты группы, а личный трекер помогает участнику продолжить с того места, где он остановился.",
     benefit: "Ведущий видит ритм группы, а участник может вернуться к программе после перерыва.",
   },
   "/cases/triz": {
+    discussionUrl: "https://t.me/m/q4sIzD5XNGMy",
+    projectUrl: "https://aitriz.figma.site/",
     audience: "Для авторов методик и специалистов, которые применяют ТРИЗ к рабочим задачам.",
     problem: "После чтения книги трудно самостоятельно пройти все этапы алгоритма решения изобретательских задач.",
     solution: "Симулятор ведёт пользователя по шагам АРИЗ на примере его собственной задачи.",
@@ -105,7 +112,15 @@ const productPrices: Record<string, string> = {
 function casePins(items: typeof HEALTH_CASES): Pin[] {
   return items.flatMap(({ href, title, text, status }) => {
     if (!href || !stories[href]) return [];
-    return [{ ...stories[href], title, description: text, status, href, price: productPrices[href], src: productCovers[href] ?? `${href}/01.png` }];
+    return [{
+      ...stories[href],
+      title,
+      description: text,
+      status,
+      productPath: href,
+      price: productPrices[href],
+      src: productCovers[href] ?? `${href}/01.png`,
+    }];
   });
 }
 
@@ -161,7 +176,7 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
 }
 
 function coverStyle(pin: Pin) {
-  if (pin.href === "/cases/collaborative-care") return "object-cover object-bottom";
+  if (pin.productPath === "/cases/collaborative-care") return "object-cover object-bottom";
   return "object-cover";
 }
 
@@ -198,14 +213,17 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
           <h2 id="pin-title" className="text-[clamp(26px,3vw,38px)] leading-tight font-semibold tracking-tight">{pin.title}</h2>
           <p className="mt-4 text-[15px] leading-relaxed">{pin.description}</p>
           {pin.status && <p className="mt-2 text-sm">{pin.status}</p>}
-          {pin.href && pin.price && (
+          {pin.productPath && pin.price && (
             <p className="mt-3 text-sm font-semibold">Разработка похожего продукта · {pin.price}</p>
           )}
-          {pin.href && (
-            <Link href={pin.href} className="mt-5 block rounded-full bg-zinc-100 px-4 py-3 text-center text-sm font-semibold hover:bg-[#deddf7]">
-              Открыть проект ↗
-            </Link>
-          )}
+          <a
+            href={pin.discussionUrl ?? "https://t.me/m/uXLkWwHPNTBi"}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-5 block rounded-full bg-[#00e37a] px-4 py-3 text-center text-sm font-semibold text-black transition-colors hover:bg-black hover:text-white"
+          >
+            Обсудить проект ↗
+          </a>
           <dl className="mt-6 space-y-5">
             {[
               ["Для кого", pin.audience],
@@ -226,6 +244,11 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
                 {pin.steps.map((step) => <li key={step}>{step}</li>)}
               </ol>
             </details>
+          )}
+          {pin.projectUrl && (
+            <Link href={pin.projectUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm font-medium underline underline-offset-4 hover:opacity-70">
+              Посмотреть проект ↗
+            </Link>
           )}
         </div>
       </div>
