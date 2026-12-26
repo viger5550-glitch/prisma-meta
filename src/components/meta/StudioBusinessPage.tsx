@@ -1,8 +1,6 @@
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import { HomeProductTabs } from "@/components/meta/HomeProductTabs";
-import { PortfolioSections } from "@/components/meta/PortfolioSections";
-import { ProductConsultingSections } from "@/components/meta/ProductConsultingSections";
 import {
   AGENTS_FOUNDER,
   AGENTS_PAINS,
@@ -32,8 +30,8 @@ type Variant = "home" | "agents";
 const HERO = {
   home: {
     eyebrow: "Лаборатория по созданию AI native продуктов",
-    lead: "Создаю AI продукты с длительным опытом на стыке",
-    accent: "продуктового и поведенческого дизайна",
+    lead: "Создаю продукты, которые помогают людям",
+    accent: "пройти путь изменений",
     tail: "",
   },
   agents: {
@@ -50,7 +48,7 @@ const HERO = {
 function Hero({ variant }: { variant: Variant }) {
   const t = HERO[variant];
   return (
-    <header className={`pb-24 pt-12 ${variant === "home" ? "bg-[#F2F2F2]" : "bg-white"} ${shell}`}>
+    <header className={`pb-24 pt-12 ${variant === "home" ? "bg-[linear-gradient(135deg,#deddf7,#faf8f2)]" : "bg-white"} ${shell}`}>
       <div className="flex flex-col gap-[34px]">
         <div className="flex flex-col items-start gap-[22px]">
           <div className="flex items-center gap-[26px]">
@@ -61,7 +59,7 @@ function Hero({ variant }: { variant: Variant }) {
               PRISMA
             </h1>
           </div>
-          <p className="m-0 text-[11px] uppercase leading-[1.4] tracking-[.36em] text-[#a8a8a8]">
+          <p className={`m-0 text-[11px] uppercase leading-[1.4] tracking-[.36em] ${variant === "home" ? "text-black" : "text-[#a8a8a8]"}`}>
             {t.eyebrow}
           </p>
         </div>
@@ -316,14 +314,17 @@ function Team() {
 /** Финальный CTA на главной, /portfolio и /product-consulting: кнопка «Обсудить проект» со ссылкой на Telegram. */
 export function CheckupContact() {
   return (
-    <section id="contact" className={`flex justify-end py-[70px] ${shell}`}>
+    <section id="contact" className={`flex justify-start ${shell} py-12 md:py-[70px]`}>
       <a
         href={STUDIO_TG_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="whitespace-nowrap bg-[#00e37a] px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-[#0a0a0a] transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-[#0a0a0a] hover:text-white"
+        className="group inline-flex items-center gap-6 rounded-full bg-[#00e37a] py-2 pr-2 pl-6 text-[16px] font-semibold tracking-[-0.02em] text-black transition-colors duration-300 hover:bg-[#0a0a0a] hover:text-white md:gap-10 md:pl-8 md:text-[19px]"
       >
-        ОБСУДИТЬ ПРОЕКТ
+        Обсудить проект
+        <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-black text-2xl leading-none text-white transition-colors group-hover:bg-[#00e37a] group-hover:text-black md:size-13">
+          ↗
+        </span>
       </a>
     </section>
   );
@@ -419,7 +420,7 @@ function AgentsDemo() {
         href={STUDIO_TG_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="whitespace-nowrap bg-[#00e37a] px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-[#0a0a0a] transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-[#0a0a0a] hover:text-white"
+        className="group inline-flex items-center gap-6 rounded-full bg-[#00e37a] py-2 pr-2 pl-6 text-[16px] font-semibold tracking-[-0.02em] text-black transition-colors duration-300 hover:bg-[#0a0a0a] hover:text-white md:gap-10 md:pl-8 md:text-[19px]"
       >
         ЗАПИСАТЬСЯ НА ДЕМО
       </a>
@@ -436,7 +437,7 @@ export function StudioBusinessPage({
 }: { variant?: Variant } = {}) {
   return (
     <div className="min-h-screen overflow-x-hidden bg-white text-[#0a0a0a] antialiased">
-      <MetaSiteHeader wide />
+      {variant === "agents" && <MetaSiteHeader wide />}
       <main className={`${studioFontVars} ${sans}`}>
         <Hero variant={variant} />
         {variant === "agents" ? (
@@ -448,15 +449,12 @@ export function StudioBusinessPage({
         {SHOW_SMART ? <Smart /> : null}
         {SHOW_TEAM ? <Team /> : null}
         {variant === "home" ? (
-          <HomeProductTabs
-            consulting={<ProductConsultingSections embedded />}
-            projects={<PortfolioSections embedded />}
-          />
+          <HomeProductTabs />
         ) : null}
         {variant === "agents" && <StudioPortfolio only="business" />}
         {variant === "agents" ? <AgentsDemo /> : SHOW_CHECKUP ? <CheckupContact /> : null}
       </main>
-      <MetaSiteFooter wide />
+      <MetaSiteFooter wide showBlog={variant === "home"} />
     </div>
   );
 }

@@ -93,14 +93,6 @@ function Hero({ variant }: { variant: Variant }) {
   );
 }
 
-/** Текст «Опыт» в блоке основателя на главной (на /founder остаётся FOUNDER.about). */
-const FOUNDER_ABOUT_ME: ReactNode[] = [
-  <>
-    <em>Ex-Product Manager в компаниях Luxoft, IT One, Samocat.tech.</em>
-  </>,
-  "Специализируюсь на продуктовом и поведенческом дизайне с применением AI: исследую механизмы удержания, вовлечения и изменения поведения. Развиваю собственные продукты и занимаюсь продуктовым консалтингом.",
-];
-
 const SHOW_FOUNDER_PATH = false;
 
 /** Пункты «Как мы будем работать» в блоке основателя на главной. */
@@ -134,7 +126,7 @@ export function FounderSection({ footer }: { footer?: ReactNode } = {}) {
   return (
     <section id="founder" className={`bg-white pb-0 pt-[100px] ${shell}`}>
       <div className="flex flex-col gap-12">
-        <SectionTitle eyebrow="Product Architect" title={FOUNDER.name} />
+        <SectionTitle eyebrow="Продуктовый архитектор" title={FOUNDER.name} />
         <div className="grid items-start gap-x-10 gap-y-6 md:grid-cols-[auto_minmax(0,1fr)]">
           <div className="h-24 w-24 overflow-hidden rounded-full bg-[#e2e2e2] md:h-32 md:w-32">
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -147,14 +139,19 @@ export function FounderSection({ footer }: { footer?: ReactNode } = {}) {
 
           <div className="flex flex-col gap-8">
             <div className="flex max-w-[60ch] flex-col gap-4">
-              {FOUNDER_ABOUT_ME.map((paragraph, i) => (
-                <p
-                  key={i}
-                  className="m-0 text-[14px] leading-[1.8] text-pretty text-[#4a4a4a]"
-                >
-                  {paragraph}
-                </p>
-              ))}
+              <p className="m-0 text-[16px] leading-[1.8] text-pretty text-black">
+                В проектировании продуктов использую подход на стыке дизайна поведения и циклов обратной связи. Это позволяет пользователям успешно проходить программы и трекшены, а специалистам видеть прогресс и динамику.
+              </p>
+              <ul className="mt-6 flex list-none flex-wrap gap-2 p-0">
+                {["HealthTech", "EdTech", "Wellness", "Mental Health"].map((label) => (
+                  <li
+                    key={label}
+                    className="rounded-full border border-black/20 bg-[#0a0a0a] px-3 py-1 text-[11px] text-white"
+                  >
+                    {label}
+                  </li>
+                ))}
+              </ul>
             </div>
             {SHOW_FOUNDER_PATH && (
             <div className="flex max-w-[60ch] flex-col gap-4">

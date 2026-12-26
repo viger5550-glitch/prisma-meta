@@ -34,7 +34,7 @@ export function StudioLandingIntro({
     : "";
   const contentContainer = band && compact ? "px-6 md:px-10" : containerClassName;
   return (
-    <section id={id} className={band ? "bg-white" : backgroundClassName}>
+    <section id={id} className={band ? undefined : backgroundClassName}>
       <div className={`${bandFrame} ${band ? backgroundClassName : ""}`}>
         <div className={`${compact ? "py-10 md:py-12" : "py-14 md:py-20 lg:py-24"} ${contentContainer}`}>
           <div className={`max-w-[760px] ${compact ? "min-h-[240px]" : ""}`}>

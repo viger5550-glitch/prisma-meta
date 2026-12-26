@@ -30,7 +30,7 @@ const tasks = [
   },
 ];
 
-const projectFormats = [
+export const projectFormats = [
   {
     title: "Продуктовое проектирование",
     description: "Пересобираю пользовательский путь с опорой на поведенческий дизайн и AI",
@@ -57,7 +57,7 @@ const projectFormats = [
   },
 ];
 
-const consultationFeatures = [
+export const consultationFeatures = [
   { lead: "Исследование", text: " проблемы" },
   { lead: "Карта гипотез решений" },
 ];
@@ -111,25 +111,26 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
 
   return (
     <>
-      <StudioLandingIntro
-        title="Продуктовый консалтинг"
-        subtitle="Специализация"
-        compact={embedded}
-        band
-        containerClassName={sectionContainer}
-        backgroundClassName="bg-[#F2F2F2]"
-      >
-        <p className="mt-5 text-[17px] leading-[1.8] text-zinc-800">
-          Работаю с основателями и командами цифровых продуктов с длительным пользовательским опытом, в которых ценность продукта зависит от регулярных действий пользователя.
-        </p>
-        <ul className="mt-6 flex list-none flex-wrap gap-2 p-0">
-          {industries.map(({ label, background, color }) => (
-            <li key={label} className="rounded-full border border-black/20 px-3 py-1 text-[11px]" style={{ background, color }}>
-              {label}
-            </li>
-          ))}
-        </ul>
-      </StudioLandingIntro>
+      {!embedded && (
+        <StudioLandingIntro
+          title="Продуктовый консалтинг"
+          subtitle="Специализация"
+          band
+          containerClassName={sectionContainer}
+          backgroundClassName={"bg-[#F2F2F2]"}
+        >
+          <p className="mt-5 text-[17px] leading-[1.8] text-zinc-800">
+            Работаю с основателями и командами цифровых продуктов с длительным пользовательским опытом, в которых ценность продукта зависит от регулярных действий пользователя.
+          </p>
+          <ul className="mt-6 flex list-none flex-wrap gap-2 p-0">
+            {industries.map(({ label, background, color }) => (
+              <li key={label} className="rounded-full border border-black/20 px-3 py-1 text-[11px]" style={{ background, color }}>
+                {label}
+              </li>
+            ))}
+          </ul>
+        </StudioLandingIntro>
+      )}
 
       {SHOW_PROBLEMS && <section className="bg-[#F2F2F2]">
         <div className={`${sectionSpacing} ${sectionContainer}`}>
@@ -152,7 +153,7 @@ export function ProductConsultingSections({ embedded = false }: { embedded?: boo
         </div>
       </section>}
 
-      <section className="bg-white">
+      <section className={embedded ? "bg-transparent" : "bg-white"}>
           <div className={`${sectionSpacing} ${sectionContainer}`}>
             <SectionTitle eyebrow="Форматы" title="Форматы сотрудничества" />
           <div className="mt-10 grid gap-6 md:grid-cols-3">

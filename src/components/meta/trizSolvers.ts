@@ -19,7 +19,7 @@ export const TRIZ_SOLVERS: TrizSolver[] = [
     roleText: "Решает конфликты и находит запертые решения без компромиссов.",
     tools: "40 приёмов ТРИЗ",
     useWhen: "Когда система зашла в тупик противоречий и выхода не видно.",
-    imageSrc: "/triz/sava.webp",
+    imageSrc: "/board/sava-plush.webp",
     imageAlt: "Сава — мудрец",
   },
   {
@@ -29,7 +29,7 @@ export const TRIZ_SOLVERS: TrizSolver[] = [
     roleText: "Видит, как система может работать сама.",
     tools: "76 стандартов, модель идеальности ИКР «Идеальный конечный результат»",
     useWhen: "Когда нужно решение, которое работает «как по волшебству».",
-    imageSrc: "/triz/il.webp",
+    imageSrc: "/board/il-plush.webp",
     imageAlt: "Иль — визионер",
   },
   {
@@ -39,7 +39,7 @@ export const TRIZ_SOLVERS: TrizSolver[] = [
     roleText: "Находит скрытые ресурсы, выжимает максимум из того, что есть.",
     tools: "Вещественно-полевые ресурсы, переход системы",
     useWhen: "Когда нет времени и бюджетов, но нужны результаты.",
-    imageSrc: "/triz/max.webp",
+    imageSrc: "/board/max-plush.webp",
     imageAlt: "Макс — хакер",
   },
   {
@@ -50,7 +50,7 @@ export const TRIZ_SOLVERS: TrizSolver[] = [
       "Собирает всё, что найдено ранее, в работающую механику и готовит к внедрению.",
     tools: "Шаблоны причинно-следственного анализа, критерии отбора решений",
     useWhen: "Когда нужно выбрать лучшее из сгенерированных решений.",
-    imageSrc: "/triz/ilona.webp",
+    imageSrc: "/board/ilona-plush.webp",
     imageAlt: "Илона — интегратор",
   },
 ];

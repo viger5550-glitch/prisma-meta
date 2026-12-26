@@ -1,35 +1,27 @@
 "use client";
 
-import type { ReactNode } from "react";
 import { useEffect, useState } from "react";
 
 import { FounderSection } from "@/components/meta/FounderPage";
 
-type HomeProductTab = "consulting" | "projects";
+import { AudienceBoard } from "./AudienceBoard";
+import { shell } from "./studioUi";
 
-const tabs: { id: HomeProductTab; label: string }[] = [
+const tabs = [
+  { id: "projects", label: "Портфолио" },
   { id: "consulting", label: "Продуктовый консалтинг" },
-  { id: "projects", label: "Мои продукты" },
-];
+] as const;
 
-function isHomeProductTab(value: string | null): value is HomeProductTab {
-  return value === "consulting" || value === "projects";
-}
+export type HomeProductTab = (typeof tabs)[number]["id"];
 
-export function HomeProductTabs({
-  consulting,
-  projects,
-}: {
-  consulting: ReactNode;
-  projects: ReactNode;
-}) {
-  const [active, setActive] = useState<HomeProductTab>("consulting");
+export function HomeProductTabs() {
+  const [active, setActive] = useState<HomeProductTab>(tabs[0].id);
 
   // Прямая ссылка вида /?tab=projects открывает нужный раздел; страницу не скроллим — она открывается с верха, с хиро.
   useEffect(() => {
     const tab = new URLSearchParams(window.location.search).get("tab");
-    if (!isHomeProductTab(tab)) return;
-    queueMicrotask(() => setActive(tab));
+    const match = tabs.find(({ id }) => id === (tab === "practitioners" ? "projects" : tab));
+    if (match) queueMicrotask(() => setActive(match.id));
   }, []);
 
   // Адрес меняется вместе с табом — на открытый раздел можно дать ссылку.
@@ -40,8 +32,8 @@ export function HomeProductTabs({
 
   const tabList = (
     <div
-      className="flex flex-wrap gap-[10px]"
-      role="tablist"
+      className="flex flex-wrap gap-x-8 gap-y-2 text-[15px] font-semibold md:text-[18px]"
+      role="group"
       aria-label="Разделы Виктории Герман"
     >
       {tabs.map((tab) => {
@@ -51,16 +43,10 @@ export function HomeProductTabs({
           <button
             key={tab.id}
             type="button"
-            role="tab"
-            id={`home-tab-${tab.id}`}
-            aria-selected={selected}
-            aria-controls={`home-panel-${tab.id}`}
+            aria-pressed={selected}
+            aria-controls="audience-content"
             onClick={() => select(tab.id)}
-            className={`-mb-px cursor-pointer px-[22px] pt-[13px] pb-[14px] text-[8.5px] font-bold uppercase leading-none tracking-[.22em] transition-colors duration-[250ms] ${
-              selected
-                ? "bg-[#0a0a0a] text-white"
-                : "bg-[#F2F2F2] text-[#0a0a0a] hover:bg-[#e6e6e6]"
-            }`}
+            className="cursor-pointer border-b-[3px] border-transparent py-2 transition-colors hover:border-black/25 aria-pressed:border-black"
           >
             {tab.label}
           </button>
@@ -72,13 +58,8 @@ export function HomeProductTabs({
   return (
     <>
       <FounderSection footer={tabList} />
-      <div
-        id={`home-panel-${active}`}
-        role="tabpanel"
-        aria-labelledby={`home-tab-${active}`}
-        className="scroll-mt-24"
-      >
-        {active === "consulting" ? consulting : projects}
+      <div id="audience-content" className={`pt-7 pb-12 ${shell}`}>
+        <AudienceBoard key={active} audience={active} />
       </div>
     </>
   );

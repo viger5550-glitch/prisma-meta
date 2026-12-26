@@ -14,34 +14,35 @@ export function PortfolioSections({ embedded = false }: { embedded?: boolean } =
 
   return (
     <>
-      <StudioLandingIntro
-        title="Мои продукты"
-        subtitle="Портфолио"
-        compact={embedded}
-        band
-        containerClassName={sectionContainer}
-        backgroundClassName="bg-[#F2F2F2]"
-      >
-        <p className="mt-5 text-[17px] leading-[1.8] text-zinc-800">
-          В проектировании продуктов использую подход дизайн изменения
-          поведения (Behavioral Change Design) — это междисциплинарный подход
-          на стыке поведенческой науки, UX-дизайна и продуктового менеджмента.
-          Он помогает проектировать цифровые среды и пользовательские сценарии,
-          которые помогают людям менять привычки, органично обучаться и
-          развиваться.
-        </p>
-        <ul className="mt-6 flex list-none flex-wrap gap-2 p-0">
-          {["HealthTech", "EdTech", "Wellness", "Mental Health"].map((label) => (
-            <li
-              key={label}
-              className="rounded-full border border-black/20 bg-[#0a0a0a] px-3 py-1 text-[11px] text-white"
-            >
-              {label}
-            </li>
-          ))}
-        </ul>
-        {SHOW_APPROACH_FLOWS && <StudioCaseFlows flows={flows} />}
-      </StudioLandingIntro>
+      {!embedded && (
+        <StudioLandingIntro
+          title="Мои продукты"
+          subtitle="Портфолио"
+          band
+          containerClassName={sectionContainer}
+          backgroundClassName="bg-[#F2F2F2]"
+        >
+          <p className="mt-5 text-[17px] leading-[1.8] text-zinc-800">
+            В проектировании продуктов использую подход дизайн изменения
+            поведения (Behavioral Change Design) — это междисциплинарный подход
+            на стыке поведенческой науки, UX-дизайна и продуктового менеджмента.
+            Он помогает проектировать цифровые среды и пользовательские сценарии,
+            которые помогают людям менять привычки, органично обучаться и
+            развиваться.
+          </p>
+          <ul className="mt-6 flex list-none flex-wrap gap-2 p-0">
+            {["HealthTech", "EdTech", "Wellness", "Mental Health"].map((label) => (
+              <li
+                key={label}
+                className="rounded-full border border-black/20 bg-[#0a0a0a] px-3 py-1 text-[11px] text-white"
+              >
+                {label}
+              </li>
+            ))}
+          </ul>
+          {SHOW_APPROACH_FLOWS && <StudioCaseFlows flows={flows} />}
+        </StudioLandingIntro>
+      )}
       {SHOW_CHANGE_SUPPORT && <section className="bg-[#F2F2F2]">
         <div className={`${sectionSpacing} ${sectionContainer}`}>
           <SectionTitle
@@ -76,7 +77,7 @@ export function PortfolioSections({ embedded = false }: { embedded?: boolean } =
         only="health"
         compact={embedded}
         containerClassName={sectionContainer}
-        backgroundClassName="bg-white"
+        backgroundClassName={embedded ? "bg-transparent" : "bg-white"}
       />
     </>
   );

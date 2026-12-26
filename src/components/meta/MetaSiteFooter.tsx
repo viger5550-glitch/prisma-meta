@@ -5,27 +5,8 @@ const OFFER_URL = "https://knowledge.productodel.ru/legal/offer";
 export const SUPPORT_TG_URL = "https://t.me/vigerman";
 const THREADS_URL = "https://www.threads.com/@viger_on?hl=ru";
 const CHANNEL_TG_URL = "https://t.me/viger_onn";
-const LINKEDIN_URL = "https://ru.linkedin.com/in/viktoria-german";
 
 const interSans = "font-[family-name:var(--font-manifest-inter),system-ui,sans-serif]";
-
-function TelegramIcon({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden
-    >
-      <path d="M21 4 3 11l6 2 2 6 4-4 5 4 1-15Z" />
-      <path d="m9 13 8-6" />
-    </svg>
-  );
-}
 
 function ThreadsIcon({ className = "" }: { className?: string }) {
   return (
@@ -35,18 +16,17 @@ function ThreadsIcon({ className = "" }: { className?: string }) {
   );
 }
 
-export function MetaSiteFooter({ wide = false }: { wide?: boolean }) {
+export function MetaSiteFooter({ wide = false, showBlog = false }: { wide?: boolean; showBlog?: boolean }) {
   return (
-    <footer className={`border-t border-black/5 bg-white ${interSans}`}>
+    <footer className={`border-t border-black/5 bg-white text-[10px] font-medium uppercase tracking-[0.22em] text-black [&_a]:font-medium [&_a:hover]:opacity-70 ${interSans}`}>
       <div
         className={`flex flex-col gap-6 py-6 md:flex-row md:items-center md:justify-between ${wide ? studioShell : "mx-auto max-w-[1280px] px-6 md:px-12 lg:px-[96px]"}`}
       >
-        <div className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-500">
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
           <a
             href={SUPPORT_TG_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hover:text-black"
           >
             контакт
           </a>
@@ -54,39 +34,29 @@ export function MetaSiteFooter({ wide = false }: { wide?: boolean }) {
             href={CHANNEL_TG_URL}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label="Telegram"
-            className="text-zinc-500 hover:text-black"
           >
-            <TelegramIcon className="h-4 w-4" />
+            Телеграм канал
           </a>
+          {showBlog && (
+            <a href="https://www.prisma-knowledge.ru/" target="_blank" rel="noopener noreferrer">
+              Блог
+            </a>
+          )}
           <a
             href={THREADS_URL}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Threads"
-            className="text-zinc-500 hover:text-black"
           >
             <ThreadsIcon className="h-4 w-4" />
           </a>
-          <a
-            href={LINKEDIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="LinkedIn"
-            className="text-zinc-500 hover:text-black"
-          >
-            <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden>
-              <circle cx="4.5" cy="4.5" r="2" />
-              <path d="M2.75 8h3.5v13h-3.5zM9 8h3.5v1.8A4.6 4.6 0 0 1 21 12.2V21h-3.5v-7.6a2.5 2.5 0 0 0-5 0V21H9z" />
-            </svg>
-          </a>
         </div>
 
-        <nav className="flex flex-wrap items-center gap-x-8 gap-y-3 text-[10px] font-medium uppercase tracking-[0.22em] text-zinc-500">
-          <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer" className="hover:text-black">
+        <nav className="flex flex-wrap items-center gap-x-8 gap-y-3">
+          <a href={PRIVACY_URL} target="_blank" rel="noopener noreferrer">
             политика конфиденциальности
           </a>
-          <a href={OFFER_URL} target="_blank" rel="noopener noreferrer" className="hover:text-black">
+          <a href={OFFER_URL} target="_blank" rel="noopener noreferrer">
             оферта
           </a>
         </nav>
