@@ -24,10 +24,10 @@ export function HomeProductTabs() {
     if (match) queueMicrotask(() => setActive(match.id));
   }, []);
 
-  // Адрес меняется вместе с табом — на открытый раздел можно дать ссылку.
+  // При переключении таба адрес остаётся чистым «/» — параметр ?tab= в URL не появляется.
   const select = (tab: HomeProductTab) => {
     setActive(tab);
-    window.history.replaceState(null, "", `/?tab=${tab}`);
+    window.history.replaceState(null, "", "/");
   };
 
   const tabList = (
