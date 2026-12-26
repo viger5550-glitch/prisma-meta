@@ -125,9 +125,12 @@ function casePins(items: typeof HEALTH_CASES): Pin[] {
 }
 
 const challengeTracker: Pin = {
-  title: "Бот-трекер для челленджа",
+  price: "50 000 ₽",
+  discussionUrl: "https://t.me/m/QFdo82pOMmZi",
+  projectUrl: "https://t.me/zzzzzzz5550bot",
+  title: "AI трекер по образовательной программе",
   src: "/board/challenge-tracker.webp",
-  description: "AI-ассистентка помогает участникам пройти челлендж. Каждую неделю она присылает статью и задание, а в конце недели подводит итоги по отчётам.",
+  description: "AI-ассистентка помогает участникам пройти программу. Каждую неделю она присылает статью и задание, а в конце недели подводит итоги по отчётам.",
   audience: "Для авторов челленджей и образовательных программ, которые хотят поддерживать участников между занятиями и предлагать им продолжение после курса.",
   problem: "Если участник застрял на задании, ему трудно понять, как двигаться дальше. Чтобы дать каждому подсказку, автору приходится перечитывать отчёты всей группы.",
   solution: "Ассистентка собирает отчёты и наблюдения участников. В конце недели она с помощью ИИ составляет для каждого краткую сводку. Если участник застрял, ассистентка подбирает рекомендацию из базы знаний, составленной по моей авторской методике.",
@@ -223,7 +226,7 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
           <h2 id="pin-title" className="text-[clamp(26px,3vw,38px)] leading-tight font-semibold tracking-tight">{pin.title}</h2>
           <p className="mt-4 text-[15px] leading-relaxed">{pin.description}</p>
           {pin.status && <p className="mt-2 text-sm">{pin.status}</p>}
-          {pin.productPath && pin.price && (
+          {!pin.steps && pin.price && (
             <p className="mt-3 text-sm font-semibold">Разработка похожего продукта · {pin.price}</p>
           )}
           <a
