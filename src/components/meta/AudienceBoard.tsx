@@ -27,8 +27,8 @@ type Pin = Story & {
 
 const services = [
   {
-    title: "Аудит CJM",
-    description: "Провожу аудит пользовательских сценариев и ищу, где ломается регулярность.",
+    title: "Исследование текущего пути пользователя",
+    description: "Провожу исследование пользовательских сценариев и ищу, где пользователи бросают и уходят из приложения.",
     result: "После сессии у команды есть карта барьеров и список гипотез в порядке приоритета.",
     features: consultationFeatures,
     price: "7 000 ₽ за сессию",
@@ -137,7 +137,7 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
       <span aria-hidden="true" className={`${frame} bg-[linear-gradient(135deg,#deddf7,#faf8f2)]`}>
         <span className="flex h-[78%] w-[78%] flex-col">
           <span className="flex justify-between text-[5.4cqw] font-bold leading-none">
-            {"I’M DIFFERENT".split("").map((letter, i) => <span key={i}>{letter}</span>)}
+            {"RESEARCH".split("").map((letter, i) => <span key={i}>{letter}</span>)}
           </span>
           <span className="mt-[5cqw] flex flex-1 justify-between">
             {Array.from({ length: 24 }, (_, i) => (
@@ -217,7 +217,7 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
             <p className="mt-3 text-sm font-semibold">Разработка похожего продукта · {pin.price}</p>
           )}
           <a
-            href={pin.discussionUrl ?? "https://t.me/m/uXLkWwHPNTBi"}
+            href={pin.discussionUrl ?? "https://t.me/m/zLlqdzVpNWZi"}
             target="_blank"
             rel="noopener noreferrer"
             className="mt-5 block rounded-full bg-[#00e37a] px-4 py-3 text-center text-sm font-semibold text-black transition-colors hover:bg-black hover:text-white"

@@ -1,4 +1,3 @@
-import Link from "next/link";
 import Image from "next/image";
 
 import {
@@ -15,7 +14,6 @@ import {
   type FoodyCard,
 } from "@/components/meta/foodyLanding";
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
-import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import { studioFontVars } from "@/components/meta/studioFonts";
 import { STUDIO_TG_URL } from "@/components/meta/studioHome";
 import { GREEN, VIOLET, sans, serif, shell } from "@/components/meta/studioUi";
@@ -80,15 +78,8 @@ function PhaseRow({ label, text, last }: { label: string; text: string; last?: b
 export function FoodyPage() {
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
-      <MetaSiteHeader wide />
       <main className={`${studioFontVars} ${sans}`}>
         <section className={`flex flex-col items-start gap-6 bg-white pb-[100px] pt-[70px] ${shell}`}>
-          <Link
-            href="/portfolio"
-            className="text-[9px] font-bold uppercase leading-none tracking-[.24em] text-[#0a0a0a] hover:opacity-70"
-          >
-            ← Всё портфолио
-          </Link>
           <Pill>{FOODY_HERO.tag}</Pill>
           <div className="flex items-start gap-[26px]">
             <span className="block w-[3px] flex-none self-stretch bg-[#0a0a0a]" />
