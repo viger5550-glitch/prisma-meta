@@ -13,9 +13,9 @@ import { CaseCard } from "@/components/meta/StudioPortfolio";
 import { Eyebrow, GREEN, SectionTitle, lift, sans, serif, shell } from "@/components/meta/studioUi";
 
 const btnDark =
-  "bg-[#0a0a0a] px-10 py-4 text-[9px] font-bold leading-none tracking-[.24em] text-white transition-colors duration-[250ms] hover:bg-[#00e37a] hover:text-[#0a0a0a]";
+  "bg-ink px-10 py-4 text-[9px] font-bold leading-none tracking-[.24em] text-white transition-colors duration-[250ms] hover:bg-brand hover:text-ink";
 const btnOutline =
-  "border border-[#0a0a0a] px-[39px] py-[15px] text-[9px] font-bold leading-none tracking-[.24em] text-[#0a0a0a] transition-colors duration-[250ms] hover:border-[#00e37a] hover:bg-[#00e37a]";
+  "border border-ink px-[39px] py-[15px] text-[9px] font-bold leading-none tracking-[.24em] text-ink transition-colors duration-[250ms] hover:border-brand hover:bg-brand";
 
 function Hero() {
   return (
@@ -25,7 +25,7 @@ function Hero() {
       <div className="flex flex-col gap-[34px]">
         <div className="flex flex-col items-start gap-[22px]">
           <div className="flex items-center gap-[26px]">
-            <span className="block h-[72px] w-[3px] bg-[#0a0a0a]" />
+            <span className="block h-[72px] w-[3px] bg-ink" />
             <h1 className={`m-0 text-[clamp(52px,12vw,76px)] leading-[.9] tracking-[.01em] ${serif}`}>
               PRISMA
             </h1>
@@ -69,8 +69,8 @@ function Why() {
             key={item.title}
             className={`flex flex-col gap-4 border-t-[3px] px-6 pb-[30px] pt-7 hover:-translate-y-[10px] ${lift} ${
               item.dark
-                ? "border-[#00e37a] bg-[#0a0a0a] text-white hover:shadow-[0_30px_56px_rgba(0,0,0,.22)]"
-                : "border-transparent bg-white hover:border-[#00e37a] hover:shadow-[0_24px_48px_rgba(0,0,0,.10)]"
+                ? "border-brand bg-ink text-white hover:shadow-[0_30px_56px_rgba(0,0,0,.22)]"
+                : "border-transparent bg-white hover:border-brand hover:shadow-[0_24px_48px_rgba(0,0,0,.10)]"
             }`}
           >
             <span className={`text-[64px] leading-none ${serif}`} style={item.dark ? { color: GREEN } : undefined}>
@@ -134,7 +134,7 @@ function Contact() {
         href={STUDIO_TG_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="whitespace-nowrap bg-[#00e37a] px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-[#0a0a0a] transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-[#0a0a0a] hover:text-white"
+        className="whitespace-nowrap bg-brand px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-ink transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-ink hover:text-white"
       >
         ОБСУДИТЬ ПРОДУКТ
       </a>
@@ -145,7 +145,7 @@ function Contact() {
 /** Направление Health tech: hero, зачем компаньон, кейсы, рамки работы, CTA. */
 export function HealthTechPage() {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-ink antialiased">
       <MetaSiteHeader wide />
       <main className={`${studioFontVars} ${sans}`}>
         <Hero />

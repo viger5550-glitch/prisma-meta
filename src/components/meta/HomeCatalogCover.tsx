@@ -7,7 +7,7 @@ function ChallengeCover() {
       <span className="h-[40%] flex-1 border-r-4 border-t-4 border-[#5a5a5a]" />
       <span className="h-[58%] flex-1 border-r-4 border-t-4 border-[#8a8a8a]" />
       <span className="h-[76%] flex-1 border-r-4 border-t-4 border-[#d8d8d8]" />
-      <span className="h-full flex-1 border-t-4 border-[#00e37a]" />
+      <span className="h-full flex-1 border-t-4 border-brand" />
     </div>
   );
 }
@@ -15,10 +15,10 @@ function ChallengeCover() {
 function TrizCover() {
   return (
     <div className="grid h-full grid-cols-2 grid-rows-2 place-items-center gap-[10%] p-[14%]">
-      <span className="aspect-square w-[82%] rounded-full bg-[#0a0a0a]" />
-      <span className="aspect-square w-[82%] rounded-full border-[2.5px] border-[#0a0a0a]" />
-      <span className="aspect-square w-[82%] rounded-full border-[2.5px] border-[#5a5ad6]" />
-      <span className="aspect-square w-[82%] rounded-full bg-[#5a5ad6]" />
+      <span className="aspect-square w-[82%] rounded-full bg-ink" />
+      <span className="aspect-square w-[82%] rounded-full border-[2.5px] border-ink" />
+      <span className="aspect-square w-[82%] rounded-full border-[2.5px] border-violet-brand" />
+      <span className="aspect-square w-[82%] rounded-full bg-violet-brand" />
     </div>
   );
 }
@@ -29,7 +29,7 @@ function KnowledgeCover() {
       <span className="h-[4%] w-full bg-[#d8d8d8]" />
       <span className="h-[4%] w-[78%] bg-[#5a5a5a]" />
       <span className="h-[4%] w-[92%] bg-[#5a5a5a]" />
-      <span className="h-[4%] w-[46%] bg-[#00e37a]" />
+      <span className="h-[4%] w-[46%] bg-brand" />
       <span className="h-[4%] w-[84%] bg-[#5a5a5a]" />
       <span className="h-[4%] w-[62%] bg-[#3a3a3a]" />
     </div>
@@ -39,13 +39,13 @@ function KnowledgeCover() {
 function AgentsCover() {
   return (
     <div className="flex h-full w-full items-center justify-center px-[8%]">
-      <span className="aspect-square w-[18%] bg-[#0a0a0a]" />
-      <span className="h-[2px] w-[9%] bg-[#0a0a0a]" />
-      <span className="flex aspect-square w-[26%] items-center justify-center border-[2.5px] border-[#5a5ad6]">
-        <span className="aspect-square w-[36%] bg-[#5a5ad6]" />
+      <span className="aspect-square w-[18%] bg-ink" />
+      <span className="h-[2px] w-[9%] bg-ink" />
+      <span className="flex aspect-square w-[26%] items-center justify-center border-[2.5px] border-violet-brand">
+        <span className="aspect-square w-[36%] bg-violet-brand" />
       </span>
-      <span className="h-[2px] w-[9%] bg-[#0a0a0a]" />
-      <span className="aspect-square w-[18%] border-[2.5px] border-[#0a0a0a]" />
+      <span className="h-[2px] w-[9%] bg-ink" />
+      <span className="aspect-square w-[18%] border-[2.5px] border-ink" />
     </div>
   );
 }
@@ -53,11 +53,11 @@ function AgentsCover() {
 function AppsCover() {
   return (
     <div className="flex h-full items-center justify-center p-[12%]">
-      <span className="flex aspect-[58/90] h-[78%] flex-col gap-[7%] border-[2.5px] border-[#0a0a0a] px-[14%] py-[12%]">
-        <span className="h-[10%] w-full bg-[#0a0a0a]" />
+      <span className="flex aspect-[58/90] h-[78%] flex-col gap-[7%] border-[2.5px] border-ink px-[14%] py-[12%]">
+        <span className="h-[10%] w-full bg-ink" />
         <span className="h-[6%] w-[72%] bg-[#c8c8c8]" />
         <span className="h-[6%] w-[90%] bg-[#c8c8c8]" />
-        <span className="mt-auto h-[12%] w-full bg-[#5a5ad6]" />
+        <span className="mt-auto h-[12%] w-full bg-violet-brand" />
       </span>
     </div>
   );

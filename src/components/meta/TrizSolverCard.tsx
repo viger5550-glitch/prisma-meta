@@ -18,11 +18,11 @@ export function TrizSolverCard({ solver, interSansClassName }: TrizSolverCardPro
         className="mx-auto size-[120px] rounded-full object-cover object-center"
       />
       <div className="flex flex-col items-center gap-2">
-        <h3 className="font-serif text-[26px] font-normal leading-none text-[#0a0a0a]">
+        <h3 className="font-serif text-[26px] font-normal leading-none text-ink">
           {solver.name}
         </h3>
         <p
-          className={`text-[9.5px] font-semibold uppercase leading-none tracking-[0.24em] text-[#5a5ad6] ${interSansClassName}`}
+          className={`text-[9.5px] font-semibold uppercase leading-none tracking-[0.24em] text-violet-brand ${interSansClassName}`}
         >
           {solver.roleLabel}
         </p>
@@ -60,7 +60,7 @@ function SolverField({
   return (
     <div className="flex flex-col gap-1.5">
       <p
-        className={`text-[8.5px] font-bold uppercase leading-none tracking-[0.24em] text-[#0a0a0a] ${interSansClassName}`}
+        className={`text-[8.5px] font-bold uppercase leading-none tracking-[0.24em] text-ink ${interSansClassName}`}
       >
         {label}
       </p>

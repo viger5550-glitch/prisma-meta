@@ -1,16 +1,18 @@
+import { palette } from "@/design/tokens";
 /** Общие токены и мелкие элементы студии. */
 import Link from "next/link";
 
 export const serif = "font-[family-name:var(--font-studio-playfair),Georgia,serif] font-normal";
 export const sans = "font-[family-name:var(--font-studio-montserrat),Helvetica,Arial,sans-serif]";
 
-export const GREEN = "#00e37a";
-export const VIOLET = "#5a5ad6";
+export const GREEN = palette.green;
+export const VIOLET = palette.violet;
 export const shell = "px-[6vw]";
+export const heroHeading = `m-0 max-w-[20ch] text-[clamp(38px,4.6vw,68px)] leading-[1.08] text-balance ${serif}`;
 export const lift =
   "transition-[transform,box-shadow,border-color] duration-[400ms] ease-[cubic-bezier(.2,.8,.2,1)]";
 export const linkedCardInteraction =
-  `border-b-[3px] border-transparent ${lift} hover:-translate-y-2 hover:border-[#00e37a] hover:shadow-[0_24px_48px_rgba(0,0,0,.10)] focus-visible:border-[#00e37a] motion-reduce:transition-none motion-reduce:hover:translate-y-0`;
+  `border-b-[3px] border-transparent ${lift} hover:-translate-y-2 hover:border-brand hover:shadow-[0_24px_48px_rgba(0,0,0,.10)] focus-visible:border-brand motion-reduce:transition-none motion-reduce:hover:translate-y-0`;
 export const linkedCardDetails = "mt-auto pt-2 text-[9px] font-bold uppercase leading-none tracking-[.24em]";
 
 export function Dot({ size = 6 }: { size?: number }) {
@@ -23,7 +25,7 @@ export function Dot({ size = 6 }: { size?: number }) {
 }
 
 /** Заголовок секции с фирменной зелёной точкой слева (продуктовый консалтинг, кейсы портфолио). */
-export const dottedHeading = `relative pl-[16px] text-2xl before:absolute before:left-0 before:top-[0.55em] before:size-[6px] before:rounded-full before:bg-[#00e37a] ${serif}`;
+export const dottedHeading = `relative pl-[16px] text-2xl before:absolute before:left-0 before:top-[0.55em] before:size-[6px] before:rounded-full before:bg-brand ${serif}`;
 
 const eyebrowStyle = "m-0 flex items-center gap-[10px] text-[8.5px] font-medium uppercase leading-[1.4] tracking-[.32em]";
 
@@ -54,7 +56,7 @@ export function SectionTitle({ eyebrow, title, back }: {
         </Link>
       ) : eyebrow ? <Eyebrow>{eyebrow}</Eyebrow> : null}
       <div className="flex items-center gap-[18px]">
-        <span className="block h-[34px] w-[3px] flex-none bg-[#0a0a0a]" />
+        <span className="block h-[34px] w-[3px] flex-none bg-ink" />
         <Heading className={`m-0 text-[30px] leading-[1.2] text-pretty ${serif}`}>{title}</Heading>
       </div>
     </div>

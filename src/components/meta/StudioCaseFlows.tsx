@@ -31,7 +31,7 @@ function FlowCard({
         single ? "flex-[0_1_640px]" : "flex-[1_1_340px]"
       } ${
         dark
-          ? "bg-[#0a0a0a] text-white hover:shadow-[0_30px_56px_rgba(0,0,0,.22)]"
+          ? "bg-ink text-white hover:shadow-[0_30px_56px_rgba(0,0,0,.22)]"
           : "bg-white hover:shadow-[0_24px_48px_rgba(0,0,0,.10)]"
       }`}
       style={{ borderTopColor: dark ? VIOLET : GREEN }}
@@ -55,8 +55,8 @@ function FlowCard({
             rel="noopener noreferrer"
             className={`mt-3 self-start px-8 py-[13px] text-[9px] font-bold uppercase leading-none tracking-[.24em] transition-colors duration-[250ms] ${
               dark
-                ? "bg-white text-[#0a0a0a] hover:bg-[#00e37a]"
-                : "bg-[#0a0a0a] text-white hover:bg-[#00e37a] hover:text-[#0a0a0a]"
+                ? "bg-white text-ink hover:bg-brand"
+                : "bg-ink text-white hover:bg-brand hover:text-ink"
             }`}
           >
             Посмотреть продукт →

@@ -36,7 +36,7 @@
 | `src/app/triz/page.tsx` | Лендинг: metadata, hero, ТРИЗ, команда, CTA |
 | `src/components/meta/ManifestHexagonOffers.tsx` | Левая карточка креста |
 
-Не трогать `MetaSiteHeader.tsx`. Макет `макеты/AI TRIZ.html` только как источник портретов, в git его не менять.
+Не трогать `MetaSiteHeader.tsx`. Макет `Архив/макеты/AI TRIZ.html` только как источник портретов, в git его не менять.
 
 ---
 
@@ -49,7 +49,7 @@
 - Create: `public/triz/ilona.webp`
 
 **Interfaces:**
-- Consumes: data-URI `img[alt=solver-*]` внутри JSON `__bundler/template` в `макеты/AI TRIZ.html`
+- Consumes: data-URI `img[alt=solver-*]` внутри JSON `__bundler/template` в `Архив/макеты/AI TRIZ.html`
 - Produces: четыре webp по путям `/triz/{sava,il,max,ilona}.webp`
 
 - [ ] **Step 1: Создать папку и вырезать webp**
@@ -60,7 +60,7 @@
 const fs = require("fs");
 const path = require("path");
 
-const html = fs.readFileSync("макеты/AI TRIZ.html", "utf8");
+const html = fs.readFileSync("Архив/макеты/AI TRIZ.html", "utf8");
 const start = '<script type="__bundler/template">';
 const i = html.indexOf(start);
 if (i < 0) throw new Error("template tag not found");

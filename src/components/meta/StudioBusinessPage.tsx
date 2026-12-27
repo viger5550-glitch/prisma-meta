@@ -1,3 +1,4 @@
+import { primaryAction, actionArrow } from "@/design/styles";
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
 import { HomeProductTabs } from "@/components/meta/HomeProductTabs";
@@ -16,6 +17,7 @@ import {
   Dot,
   Eyebrow,
   GREEN,
+  heroHeading,
   SectionTitle,
   VIOLET,
   lift,
@@ -48,11 +50,11 @@ const HERO = {
 function Hero({ variant }: { variant: Variant }) {
   const t = HERO[variant];
   return (
-    <header className={`pb-24 pt-12 ${variant === "home" ? "bg-[linear-gradient(135deg,#deddf7,#faf8f2)]" : "bg-white"} ${shell}`}>
+    <header className={`pb-24 pt-12 ${variant === "home" ? "bg-prisma" : "bg-white"} ${shell}`}>
       <div className="flex flex-col gap-[34px]">
         <div className="flex flex-col items-start gap-[22px]">
           <div className="flex items-center gap-[26px]">
-            <span className="block h-[72px] w-[3px] bg-[#0a0a0a]" />
+            <span className="block h-[72px] w-[3px] bg-ink" />
             <h1
               className={`m-0 text-[clamp(52px,12vw,76px)] leading-[.9] tracking-[.01em] ${serif}`}
             >
@@ -66,13 +68,10 @@ function Hero({ variant }: { variant: Variant }) {
 
         <div className="flex flex-col gap-6 pt-7">
           <h2
-            className={`m-0 max-w-[20ch] text-[clamp(38px,4.6vw,68px)] leading-[1.08] text-balance ${serif}`}
+            className={heroHeading}
           >
             {t.lead}{" "}
-            <span
-              className="italic"
-              style={{ boxShadow: `${GREEN} 0 -0.28em 0 inset` }}
-            >
+            <span className="prisma-highlight">
               {t.accent}
             </span>
             {t.tail ? <> {t.tail}</> : null}
@@ -80,7 +79,7 @@ function Hero({ variant }: { variant: Variant }) {
           {variant === "agents" ? (
             <a
               href="/agents/founder"
-              className="group flex items-center gap-[14px] self-start text-[#0a0a0a]"
+              className="group flex items-center gap-[14px] self-start text-ink"
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
@@ -90,7 +89,7 @@ function Hero({ variant }: { variant: Variant }) {
                 style={{ objectPosition: STUDIO_TEAM[0].objectPosition }}
               />
               <span className="flex flex-col gap-[3px]">
-                <span className="self-start border-b border-[#0a0a0a]/30 text-[13px] font-semibold leading-[1.4] transition-colors group-hover:border-[#00e37a]">
+                <span className="self-start border-b border-ink/30 text-[13px] font-semibold leading-[1.4] transition-colors group-hover:border-brand">
                   {STUDIO_TEAM[0].name}
                 </span>
                 {variant === "agents" ? (
@@ -105,7 +104,7 @@ function Hero({ variant }: { variant: Variant }) {
             <div className="mt-[6px] flex flex-wrap gap-[10px]">
               <a
                 href="#contact"
-                className="bg-[#0a0a0a] px-10 py-4 text-[9px] font-bold leading-none tracking-[.24em] text-white transition-colors duration-[250ms] hover:bg-[#00e37a] hover:text-[#0a0a0a]"
+                className="bg-ink px-10 py-4 text-[9px] font-bold leading-none tracking-[.24em] text-white transition-colors duration-[250ms] hover:bg-brand hover:text-ink"
               >
                 ОБСУДИТЬ АГЕНТА
               </a>
@@ -166,8 +165,8 @@ function Smart() {
             key={item.letter}
             className={`flex flex-col gap-4 border-t-[3px] px-6 pb-[30px] pt-7 hover:-translate-y-[10px] ${lift} ${
               item.dark
-                ? "border-[#00e37a] bg-[#0a0a0a] text-white hover:shadow-[0_30px_56px_rgba(0,0,0,.22)]"
-                : "border-transparent bg-white hover:border-[#00e37a] hover:shadow-[0_24px_48px_rgba(0,0,0,.10)]"
+                ? "border-brand bg-ink text-white hover:shadow-[0_30px_56px_rgba(0,0,0,.22)]"
+                : "border-transparent bg-white hover:border-brand hover:shadow-[0_24px_48px_rgba(0,0,0,.10)]"
             }`}
           >
             <span
@@ -270,7 +269,7 @@ function Team() {
                 name="studio-team"
                 className="group border-t border-[#e2e2e2]"
               >
-                <summary className="flex cursor-pointer list-none items-center justify-between pt-[14px] text-[9px] font-bold uppercase leading-none tracking-[.24em] text-[#0a0a0a] [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between pt-[14px] text-[9px] font-bold uppercase leading-none tracking-[.24em] text-ink [&::-webkit-details-marker]:hidden">
                   Полный профиль
                   <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white text-[14px] font-normal leading-none transition-transform duration-300 group-open:rotate-45">
                     +
@@ -319,10 +318,10 @@ export function CheckupContact() {
         href={STUDIO_TG_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-6 rounded-full bg-[#00e37a] py-2 pr-2 pl-6 text-[16px] font-semibold tracking-[-0.02em] text-black transition-colors duration-300 hover:bg-[#0a0a0a] hover:text-white md:gap-10 md:pl-8 md:text-[19px]"
+        className={primaryAction}
       >
         Обсудить проект
-        <span aria-hidden="true" className="grid size-11 place-items-center rounded-full bg-black text-2xl leading-none text-white transition-colors group-hover:bg-[#00e37a] group-hover:text-black md:size-13">
+        <span aria-hidden="true" className={actionArrow}>
           ↗
         </span>
       </a>
@@ -334,11 +333,11 @@ export function CheckupContact() {
 const CHAOS_CARDS = [
   {
     cls: "lg:left-[1%] lg:top-[8%] lg:w-[34%] -rotate-[4deg]",
-    tone: "bg-white text-[#0a0a0a]",
+    tone: "bg-white text-ink",
   },
   {
     cls: "lg:left-[30%] lg:top-[30%] lg:w-[34%] rotate-[3deg] lg:z-10",
-    tone: "bg-[#0a0a0a] text-white",
+    tone: "bg-ink text-white",
   },
   {
     cls: "lg:right-[2%] lg:top-[6%] lg:w-[33%] rotate-[5deg]",
@@ -346,7 +345,7 @@ const CHAOS_CARDS = [
   },
   {
     cls: "lg:left-[6%] lg:bottom-[2%] lg:w-[32%] -rotate-[2deg]",
-    tone: "bg-white text-[#0a0a0a]",
+    tone: "bg-white text-ink",
   },
 ];
 
@@ -420,7 +419,7 @@ function AgentsDemo() {
         href={STUDIO_TG_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="group inline-flex items-center gap-6 rounded-full bg-[#00e37a] py-2 pr-2 pl-6 text-[16px] font-semibold tracking-[-0.02em] text-black transition-colors duration-300 hover:bg-[#0a0a0a] hover:text-white md:gap-10 md:pl-8 md:text-[19px]"
+        className={primaryAction}
       >
         ЗАПИСАТЬСЯ НА ДЕМО
       </a>
@@ -436,7 +435,7 @@ export function StudioBusinessPage({
   variant = "home",
 }: { variant?: Variant } = {}) {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-white text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-white text-ink antialiased">
       {variant === "agents" && <MetaSiteHeader wide />}
       <main className={`${studioFontVars} ${sans}`}>
         <Hero variant={variant} />

@@ -14,7 +14,7 @@ const tabs = [
 
 export type HomeProductTab = (typeof tabs)[number]["id"];
 
-export function HomeProductTabs() {
+export function HomeProductTabs({ preview = false }: { preview?: boolean } = {}) {
   const [active, setActive] = useState<HomeProductTab>(tabs[0].id);
 
   // Прямая ссылка вида /?tab=projects открывает нужный раздел; страницу не скроллим — она открывается с верха, с хиро.
@@ -27,7 +27,7 @@ export function HomeProductTabs() {
   // При переключении таба адрес остаётся чистым «/» — параметр ?tab= в URL не появляется.
   const select = (tab: HomeProductTab) => {
     setActive(tab);
-    window.history.replaceState(null, "", "/");
+    if (!preview) window.history.replaceState(null, "", "/");
   };
 
   const tabList = (
@@ -57,7 +57,7 @@ export function HomeProductTabs() {
 
   return (
     <>
-      <FounderSection footer={tabList} />
+      {preview ? <div className={shell}>{tabList}</div> : <FounderSection footer={tabList} />}
       <div id="audience-content" className={`pt-7 pb-12 ${shell}`}>
         <AudienceBoard key={active} audience={active} />
       </div>

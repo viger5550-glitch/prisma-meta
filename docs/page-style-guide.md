@@ -201,3 +201,8 @@
 - Реализации с актуальной разметкой: [`/challenge`](../src/app/challenge/page.tsx), [`/mentorship`](../src/app/mentorship/page.tsx), [`/triz`](../src/app/triz/page.tsx), [`/agents`](../src/app/agents/page.tsx), [`/about`](../src/app/about/page.tsx), [`/meta/manifesto`](../src/app/meta/manifesto/page.tsx).
 - Компонент карточек: [`ManifestOfferCard`](../src/components/meta/ManifestOfferCard.tsx).
 - Глобальный футер и шапка: [`MetaSiteFooter`](../src/components/meta/MetaSiteFooter.tsx), [`MetaSiteHeader`](../src/components/meta/MetaSiteHeader.tsx).
+
+
+## Дизайн-система студии
+
+[Справочник компонентов и карта правок](design-system.md) · [Локальные примеры](http://localhost:3055/design-system)

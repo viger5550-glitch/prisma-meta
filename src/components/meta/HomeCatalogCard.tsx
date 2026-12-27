@@ -14,8 +14,8 @@ export function HomeCatalogCard({ offer }: { offer: HomeOffer }) {
   const subtitleCls = isDark ? "text-white/85" : "text-[#5B5BD6]";
   const descriptionCls = isDark ? "text-white/75" : "text-zinc-600";
   const moreSurface = isDark
-    ? "bg-white text-black group-hover:bg-[#00e37a] group-hover:text-[#0a0a0a]"
-    : "bg-black text-white group-hover:bg-[#00e37a] group-hover:text-[#0a0a0a]";
+    ? "bg-white text-black group-hover:bg-brand group-hover:text-ink"
+    : "bg-black text-white group-hover:bg-brand group-hover:text-ink";
   const external = !offer.href.startsWith("/");
 
   return (

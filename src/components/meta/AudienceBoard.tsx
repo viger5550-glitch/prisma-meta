@@ -1,3 +1,5 @@
+import { dialogAction, projectLink, pinHeading, pinBody } from "@/design/styles";
+import { board, boardVariables } from "@/design/tokens";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -147,7 +149,7 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
   const frame = "absolute inset-0 flex items-center justify-center [container-type:inline-size]";
   if (pin.src === "audit") {
     return (
-      <span aria-hidden="true" className={`${frame} bg-[linear-gradient(135deg,#deddf7,#faf8f2)]`}>
+      <span aria-hidden="true" className={`${frame} bg-prisma`}>
         <span className="flex h-[78%] w-[78%] flex-col">
           <span className="flex justify-between text-[5.4cqw] font-bold leading-none">
             {"RESEARCH".split("").map((letter, i) => <span key={i}>{letter}</span>)}
@@ -163,7 +165,7 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
   }
   if (pin.src === "design") {
     return (
-      <span aria-hidden="true" className={`${frame} bg-[linear-gradient(135deg,#deddf7,#faf8f2)]`}>
+      <span aria-hidden="true" className={`${frame} bg-prisma`}>
         <svg viewBox="0 0 252 100" className="w-[78%] max-h-[80%]" fill="none" stroke="black" strokeWidth="7">
           <title>disign</title>
           <ellipse cx="23" cy="51" rx="16" ry="18" />
@@ -203,15 +205,16 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
   return (
     <dialog
       ref={ref}
+      style={boardVariables}
       aria-labelledby="pin-title"
       onClose={onClose}
       onClick={(event) => {
         if (event.target === event.currentTarget) ref.current?.close();
       }}
-      className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-[1080px] overflow-auto overscroll-contain rounded-[28px] bg-white p-0 text-black shadow-2xl backdrop:bg-black/45"
+      className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-[1080px] overflow-auto overscroll-contain rounded-pin-dialog bg-white p-0 text-black shadow-2xl backdrop:bg-black/45"
     >
       <div className="grid md:grid-cols-[46%_1fr]">
-        <div className="relative h-[32dvh] bg-[#f4f3fa] md:sticky md:top-0 md:h-[min(78dvh,680px)] md:min-h-full">
+        <div className="relative h-[32dvh] bg-pin-cover md:sticky md:top-0 md:h-[min(78dvh,680px)] md:min-h-full">
           <PinCover pin={pin} sizes="(min-width: 768px) 46vw, 94vw" />
         </div>
         <div className="px-6 pt-7 pb-9 md:p-10">
@@ -233,7 +236,7 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
             href={pin.discussionUrl ?? "https://t.me/m/zLlqdzVpNWZi"}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-5 block rounded-full bg-[#00e37a] px-4 py-3 text-center text-sm font-semibold text-black transition-colors hover:bg-black hover:text-white"
+            className={dialogAction}
           >
             Обсудить проект ↗
           </a>
@@ -259,7 +262,7 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
             </details>
           )}
           {pin.projectUrl && (
-            <Link href={pin.projectUrl} target="_blank" rel="noopener noreferrer" className="mt-6 inline-block text-sm font-medium underline underline-offset-4 hover:opacity-70">
+            <Link href={pin.projectUrl} target="_blank" rel="noopener noreferrer" className={projectLink}>
               Посмотреть проект ↗
             </Link>
           )}
@@ -274,7 +277,7 @@ export function AudienceBoard({ audience }: { audience: HomeProductTab }) {
 
   return (
     <>
-      <div id="portfolio" className="grid grid-cols-2 items-start gap-x-4 gap-y-7 sm:grid-cols-[repeat(auto-fill,250px)]">
+      <div id="portfolio" style={boardVariables} className="grid grid-cols-2 items-start gap-x-[var(--pin-columnGap)] gap-y-[var(--pin-rowGap)] sm:grid-cols-[repeat(auto-fill,var(--pin-width))]">
         {boards[audience].map((pin) => (
           <button
             type="button"
@@ -282,14 +285,14 @@ export function AudienceBoard({ audience }: { audience: HomeProductTab }) {
             aria-haspopup="dialog"
             aria-label={pin.title}
             onClick={() => setSelected(pin)}
-            className="group flex w-full min-w-0 flex-col cursor-pointer rounded-[22px] text-left text-black"
+            className="group flex w-full min-w-0 flex-col cursor-pointer rounded-pin text-left text-black"
           >
-            <span className="relative block w-full aspect-[4/5] group-[&:nth-child(4n+2)]:aspect-square group-[&:nth-child(4n+3)]:aspect-[3/4] group-[&:nth-child(4n+4)]:aspect-[5/6] overflow-hidden rounded-[22px] bg-[#f4f3fa]">
-              <PinCover pin={pin} sizes="(min-width: 640px) 250px, 46vw" />
+            <span className="relative block w-full aspect-[4/5] group-[&:nth-child(4n+2)]:aspect-square group-[&:nth-child(4n+3)]:aspect-[3/4] group-[&:nth-child(4n+4)]:aspect-[5/6] overflow-hidden rounded-pin bg-pin-cover">
+              <PinCover pin={pin} sizes={`(min-width: 640px) ${board.width}px, 46vw`} />
             </span>
-            <span className="mt-3 block text-[15px] leading-tight font-semibold md:text-[17px]">{pin.title}</span>
+            <span className={pinHeading}>{pin.title}</span>
             {pin.status && <span className="mt-2 block text-xs">{pin.status}</span>}
-            <span className="mt-2 block text-[13px] leading-relaxed text-zinc-700">{pin.description}</span>
+            <span className={pinBody}>{pin.description}</span>
             {pin.price && <span className="mt-3 block text-[13px] font-semibold">{pin.price}</span>}
           </button>
         ))}

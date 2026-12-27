@@ -28,7 +28,7 @@ function metricsOf(item: StudioCaseDetails) {
 function BarTitle({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-[18px]">
-      <span className="block h-[34px] w-[3px] flex-none bg-[#0a0a0a]" />
+      <span className="block h-[34px] w-[3px] flex-none bg-ink" />
       <h2 className={`m-0 text-[30px] leading-[1.2] ${serif}`}>{children}</h2>
     </div>
   );
@@ -58,7 +58,7 @@ function TeamBlock({ team }: { team: NonNullable<StudioCaseDetails["team"]> }) {
           <dl className="m-0 flex max-w-[70ch] flex-col gap-2">
             {fields(m).map(([label, text]) => (
               <div key={label} className="text-[13px] leading-[1.7] text-pretty text-[#4a4a4a]">
-                <dt className="inline font-semibold text-[#0a0a0a]">{label}:</dt> <dd className="inline m-0">{text}</dd>
+                <dt className="inline font-semibold text-ink">{label}:</dt> <dd className="inline m-0">{text}</dd>
               </div>
             ))}
           </dl>
@@ -68,7 +68,7 @@ function TeamBlock({ team }: { team: NonNullable<StudioCaseDetails["team"]> }) {
         href={team.url}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-4 self-start whitespace-nowrap px-[52px] py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] text-[#0a0a0a] transition-colors duration-[250ms] hover:bg-[#0a0a0a] hover:text-white"
+        className="mt-4 self-start whitespace-nowrap px-[52px] py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] text-ink transition-colors duration-[250ms] hover:bg-ink hover:text-white"
         style={{ background: GREEN }}
       >
         {team.cta} →
@@ -113,7 +113,7 @@ export function PortfolioCaseSummaryView({ item }: { item: StudioCaseDetails }) 
             </dl>
           )}
           {item.tryUrl && (
-            <a href={item.tryUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-[#0a0a0a] px-6 py-3 font-semibold text-white hover:bg-zinc-800">
+            <a href={item.tryUrl} target="_blank" rel="noopener noreferrer" className="inline-block bg-ink px-6 py-3 font-semibold text-white hover:bg-zinc-800">
               Попробовать →
             </a>
           )}
@@ -131,13 +131,13 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
   }
   const sectionInsets = isApp ? landingBandInsets : shell;
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-ink antialiased">
       <MetaSiteHeader wide={!isApp} />
       <main className={`${studioFontVars} ${sans}`}>
         <header className={`flex flex-col gap-[26px] bg-white pb-[88px] pt-[72px] ${sectionInsets}`}>
           <Link
             href={isApp ? "/portfolio" : "/agents#portfolio"}
-            className="self-start text-[9px] font-bold uppercase leading-none tracking-[.24em] text-[#0a0a0a] hover:opacity-70"
+            className="self-start text-[9px] font-bold uppercase leading-none tracking-[.24em] text-ink hover:opacity-70"
           >
             ← Всё портфолио
           </Link>
@@ -150,7 +150,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
             </span>
           </div>
           <div className="flex items-start gap-4">
-            <span className="block w-[3px] flex-none self-stretch bg-[#0a0a0a]" />
+            <span className="block w-[3px] flex-none self-stretch bg-ink" />
             <h1 className={`m-0 max-w-[22ch] text-[clamp(34px,4.4vw,58px)] leading-[1.12] text-balance ${serif}`}>
               {getCaseHeading(item.slug, item.title)}
             </h1>
@@ -163,7 +163,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
               href={item.tryUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="self-start whitespace-nowrap px-[44px] py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] text-[#0a0a0a] transition-colors duration-[250ms] hover:bg-[#0a0a0a] hover:text-white"
+              className="self-start whitespace-nowrap px-[44px] py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] text-ink transition-colors duration-[250ms] hover:bg-ink hover:text-white"
               style={{ background: GREEN }}
             >
               Попробовать →
@@ -226,7 +226,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
               >
                 <span className="mt-[9px] size-2 rounded-full" style={{ background: VIOLET }} />
                 <span className="text-[13.5px] leading-[1.8] text-pretty text-[#4a4a4a]">
-                  <b className={`text-[20px] leading-[1.3] text-[#0a0a0a] ${serif}`}>{t.title}</b> — {t.text}
+                  <b className={`text-[20px] leading-[1.3] text-ink ${serif}`}>{t.title}</b> — {t.text}
                 </span>
               </li>
             ))}
@@ -271,7 +271,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
           <BarTitle>Что изменится</BarTitle>
           <ul className="m-0 ml-[21px] grid max-w-[1000px] list-none gap-5 p-0 [grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))]">
             {metricsOf(item).map((metric) => (
-              <li key={metric.title} className="flex flex-col gap-3 border-t-[3px] border-[#00e37a] bg-white px-6 py-6">
+              <li key={metric.title} className="flex flex-col gap-3 border-t-[3px] border-brand bg-white px-6 py-6">
                 <span className="text-[28px] font-light leading-none text-[#00b862]">{metric.dir === "up" ? "↑" : "↓"}</span>
                 <span className="text-[11px] font-bold uppercase leading-[1.4] tracking-[.14em]">{metric.title}</span>
                 <span className="text-[12.5px] leading-[1.7] text-pretty text-[#4a4a4a]">{metric.text}</span>
@@ -302,7 +302,7 @@ export function StudioCasePage({ item }: { item: StudioCaseDetails }) {
             href={STUDIO_TG_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="whitespace-nowrap bg-[#0a0a0a] px-[52px] py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] text-white transition-colors duration-[250ms] hover:bg-[#00e37a] hover:text-[#0a0a0a]"
+            className="whitespace-nowrap bg-ink px-[52px] py-4 text-[9px] font-bold uppercase leading-none tracking-[.24em] text-white transition-colors duration-[250ms] hover:bg-brand hover:text-ink"
           >
             {item.cta}
           </a>

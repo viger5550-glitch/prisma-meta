@@ -49,7 +49,7 @@ function Hero({ variant }: { variant: Variant }) {
       <div className="flex flex-col gap-[34px]">
         <div className="flex flex-col items-start gap-[22px]">
           <div className="flex items-center gap-[26px]">
-            <span className="block h-[72px] w-[3px] bg-[#0a0a0a]" />
+            <span className="block h-[72px] w-[3px] bg-ink" />
             <h1
               className={`m-0 text-[clamp(44px,8vw,76px)] leading-[.95] tracking-[.01em] ${serif}`}
             >
@@ -146,7 +146,7 @@ export function FounderSection({ footer }: { footer?: ReactNode } = {}) {
                 {["HealthTech", "EdTech", "Wellness", "Mental Health"].map((label) => (
                   <li
                     key={label}
-                    className="rounded-full border border-black/20 bg-[#0a0a0a] px-3 py-1 text-[11px] text-white"
+                    className="rounded-full border border-black/20 bg-ink px-3 py-1 text-[11px] text-white"
                   >
                     {label}
                   </li>
@@ -171,7 +171,7 @@ export function FounderSection({ footer }: { footer?: ReactNode } = {}) {
                       {i + 1}.
                     </span>
                     <span>
-                      <span className="font-semibold text-[#0a0a0a]">
+                      <span className="font-semibold text-ink">
                         {step.title}.
                       </span>{" "}
                       {step.text.join(" ")}
@@ -250,7 +250,7 @@ function Contact() {
         href={STUDIO_TG_URL}
         target="_blank"
         rel="noopener noreferrer"
-        className="whitespace-nowrap bg-[#00e37a] px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-[#0a0a0a] transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-[#0a0a0a] hover:text-white"
+        className="whitespace-nowrap bg-brand px-[60px] py-5 text-[9px] font-bold leading-none tracking-[.24em] text-ink transition-[background-color,color,transform] duration-300 hover:-translate-y-[3px] hover:bg-ink hover:text-white"
       >
         НАПИСАТЬ
       </a>
@@ -263,7 +263,7 @@ export function FounderPage({
   variant = "studio",
 }: { variant?: Variant } = {}) {
   return (
-    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-[#0a0a0a] antialiased">
+    <div className="min-h-screen overflow-x-hidden bg-[#F2F2F2] text-ink antialiased">
       <MetaSiteHeader wide />
       <main className={`${studioFontVars} ${sans}`}>
         <Hero variant={variant} />
