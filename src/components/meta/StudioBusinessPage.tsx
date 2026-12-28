@@ -1,3 +1,4 @@
+import { homeHero } from "@/components/meta/homeHero";
 import { primaryAction, actionArrow } from "@/design/styles";
 import { MetaSiteFooter } from "@/components/meta/MetaSiteFooter";
 import { MetaSiteHeader } from "@/components/meta/MetaSiteHeader";
@@ -30,12 +31,7 @@ type Variant = "home" | "agents";
 
 /** Тексты hero: главная (Apps) и лендинг агентов /agents. */
 const HERO = {
-  home: {
-    eyebrow: "Лаборатория по созданию AI native продуктов",
-    lead: "Создаю продукты, которые помогают людям",
-    accent: "пройти путь изменений",
-    tail: "",
-  },
+  home: homeHero,
   agents: {
     eyebrow: "AI-агенты для бизнеса",
     lead: "Агенты, которые",

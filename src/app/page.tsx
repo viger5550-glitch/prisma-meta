@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { homeHero } from "@/components/meta/homeHero";
 import { ManifestFontVars } from "@/components/meta/ManifestFontVars";
 import { StudioBusinessPage } from "@/components/meta/StudioBusinessPage";
 
+const title = `PRISMA — ${homeHero.eyebrow}`;
+const description = [homeHero.lead, homeHero.accent, homeHero.tail]
+  .filter(Boolean)
+  .join(" ");
+
 export const metadata: Metadata = {
-  title: "PRISMA — AI native продукты для помогающих практиков",
-  description:
-    "Помогаем вашим клиентам идти к большой цели маленькими шагами: copilot platforms, companion apps, behavior change products.",
+  title,
+  description,
+  openGraph: { title, description },
 };
 
 export default function Home() {
