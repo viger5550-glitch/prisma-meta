@@ -170,7 +170,7 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
   const frame = "absolute inset-0 flex items-center justify-center [container-type:inline-size]";
   if (pin.src === "audit") {
     return (
-      <span aria-hidden="true" className={`${frame} bg-prisma`}>
+      <span aria-hidden="true" className={`${frame} bg-portfolio-lilac`}>
         <span className="flex h-[78%] w-[78%] flex-col">
           <span className="flex justify-between text-[5.4cqw] font-bold leading-none">
             {"AUDIT".split("").map((letter, i) => <span key={i}>{letter}</span>)}
@@ -186,7 +186,7 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
   }
   if (pin.src === "design") {
     return (
-      <span aria-hidden="true" className={`${frame} bg-prisma`}>
+      <span aria-hidden="true" className={`${frame} bg-portfolio-lilac`}>
         <svg viewBox="0 0 252 100" className="w-[78%] max-h-[80%]" fill="none" stroke="black" strokeWidth="7">
           <title>disign</title>
           <ellipse cx="23" cy="51" rx="16" ry="18" />
@@ -217,14 +217,14 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
     });
     const filter = `<svg xmlns="http://www.w3.org/2000/svg"><filter id="track" color-interpolation-filters="sRGB"><feColorMatrix values="${matrix.join(" ")} -1.1 0 0 1.05 0"/></filter></svg>`;
     return (
-      <span className="absolute inset-0 bg-prisma">
+      <span className="absolute inset-0 bg-portfolio-lilac">
         <Image src={pin.src} alt="" fill sizes={sizes} className="object-contain" style={{ filter: `url("data:image/svg+xml,${encodeURIComponent(filter)}#track")` }} />
       </span>
     );
   }
   if (hasLilacCover(pin)) {
     return (
-      <span className="absolute inset-0 isolate bg-prisma">
+      <span className="absolute inset-0 isolate bg-portfolio-lilac">
         <Image src={pin.src} alt="" fill sizes={sizes} className="object-contain object-center grayscale contrast-200 mix-blend-multiply" />
       </span>
     );
@@ -257,7 +257,7 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
       }}
       className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-[1080px] overflow-auto overscroll-contain rounded-pin-dialog bg-white p-0 text-black shadow-2xl backdrop:bg-black/45"
     >
-      <div className={`relative md:pl-[46%] ${hasLilacCover(pin) ? "bg-prisma" : ""}`}>
+      <div className={`relative md:pl-[46%] ${hasLilacCover(pin) ? "bg-portfolio-lilac" : ""}`}>
         <div className="relative h-[32dvh] md:absolute md:inset-y-0 md:left-0 md:h-full md:w-[46%]">
           <PinCover pin={pin} sizes="(min-width: 768px) 46vw, 94vw" />
         </div>

@@ -47,6 +47,10 @@ body {
   .studio-motion { animation: none !important; }
 }
 
+.bg-portfolio-lilac {
+  background-image: linear-gradient(135deg, #d6c6ff, #f8f4ff);
+}
+
 @utility bg-prisma {
   background-image: linear-gradient(135deg, var(--prisma-lilac), var(--prisma-milk));
 }
