@@ -17,18 +17,18 @@ export type HomeProductTab = (typeof tabs)[number]["id"];
 export function HomeProductTabs({ preview = false }: { preview?: boolean } = {}) {
   const [active, setActive] = useState<HomeProductTab>(tabs[0].id);
 
-  // Прямая ссылка вида /?tab=projects открывает нужный раздел; страницу не скроллим — она открывается с верха, с хиро.
+  // Старые ссылки открывают нужный раздел, сохраняя UTM-метки и якорь.
   useEffect(() => {
-    const tab = new URLSearchParams(window.location.search).get("tab");
+    const url = new URL(window.location.href);
+    const tab = url.searchParams.get("tab");
+    if (tab === null) return;
+
     const match = tabs.find(({ id }) => id === (tab === "practitioners" ? "projects" : tab));
     if (match) queueMicrotask(() => setActive(match.id));
-  }, []);
 
-  // При переключении таба адрес остаётся чистым «/» — параметр ?tab= в URL не появляется.
-  const select = (tab: HomeProductTab) => {
-    setActive(tab);
-    if (!preview) window.history.replaceState(null, "", "/");
-  };
+    url.searchParams.delete("tab");
+    window.history.replaceState(window.history.state, "", url.href);
+  }, []);
 
   const tabList = (
     <div
@@ -45,7 +45,7 @@ export function HomeProductTabs({ preview = false }: { preview?: boolean } = {})
             type="button"
             aria-pressed={selected}
             aria-controls="audience-content"
-            onClick={() => select(tab.id)}
+            onClick={() => setActive(tab.id)}
             className="cursor-pointer border-b-[3px] border-transparent py-2 transition-colors hover:border-black/25 aria-pressed:border-black"
           >
             {tab.label}
@@ -59,6 +59,11 @@ export function HomeProductTabs({ preview = false }: { preview?: boolean } = {})
     <>
       {preview ? <div className={shell}>{tabList}</div> : <FounderSection footer={tabList} />}
       <div id="audience-content" className={`pt-7 pb-12 ${shell}`}>
+        <p className="mb-7 max-w-[760px] text-[16px] leading-relaxed text-black">
+          {active === "projects"
+            ? "Вы можете заказать у меня похожий продукт для своей аудитории. В каждой карточке указана ориентировочная стоимость разработки. Выберите близкий пример и нажмите «Обсудить проект», чтобы рассказать мне о своей задаче."
+            : "Вы можете заказать аудит пользовательского пути, проектирование или разработку MVP. Откройте карточку, чтобы посмотреть этапы работы и стоимость."}
+        </p>
         <AudienceBoard key={active} audience={active} />
       </div>
     </>

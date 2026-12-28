@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { GREEN } from "./studioUi";
+import { STUDIO_TG_URL } from "./studioHome";
 import type { HomeProductTab } from "./HomeProductTabs";
 import { HEALTH_CASES } from "./healthTech";
 import { consultationFeatures, projectFormats } from "./ProductConsultingSections";
@@ -13,7 +14,7 @@ type Story = {
   projectUrl?: string;
   audience: string;
   problem: string;
-  solution: string;
+  solution: string | string[];
   benefit: string;
 };
 
@@ -24,6 +25,7 @@ type Pin = Story & {
   productPath?: string;
   status?: string;
   price?: string;
+  priceLabel?: string;
   steps?: string[];
 };
 
@@ -67,10 +69,15 @@ const servicePins: Pin[] = services.map(({ features, result, ...service }) => ({
 
 const stories: Record<string, Story> = {
   "/cases/collaborative-care": {
-    audience: "Для авторов программ, коучей и терапевтов.",
-    problem: "Между встречами участник остаётся без подсказок, а специалисту трудно заметить, когда нужна поддержка.",
-    solution: "Один помощник подсказывает участнику следующий шаг, второй показывает специалисту изменения в ходе программы.",
-    benefit: "К встрече у специалиста уже есть история действий участника и вопросы для обсуждения.",
+    audience: "Для психологов, тренеров, коучей и авторов программ, которые ведут несколько клиентов одновременно и хотят видеть динамику каждого.",
+    problem: "Когда у каждого клиента свой чат, трудно вовремя заметить, кто перестал практиковаться. Перед встречей приходится искать договорённости в переписке и сверять отчёты за разные недели.",
+    solution: [
+      "Вы настраиваете в боте задания и материалы по своей методике. Каждый клиент получает их в отдельном диалоге с ботом, ведёт дневник и фиксирует инсайты.",
+      "В кабинете специалиста вы видите, на каком этапе находится каждый клиент, кто стал реже выполнять задания и кому пора предложить следующую встречу.",
+      "В карточке клиента собраны его цель, договорённости, отчёты и наблюдения. Перед сессией можно сравнить активность за несколько недель и выбрать, что обсудить.",
+      "Аналитика по всей программе показывает, на каких заданиях клиенты чаще всего останавливаются. Вы можете изменить упражнение или добавить подсказку на этом этапе.",
+    ],
+    benefit: "Вы видите, кому сейчас нужна поддержка, и можете связаться с клиентом до следующей сессии. После завершения программы можно предложить сопровождение по подписке, чтобы клиент продолжал закреплять навыки по более доступной цене.",
   },
   "/foody": {
     discussionUrl: "https://t.me/m/FNfzJYxNMGQy",
@@ -100,7 +107,7 @@ const stories: Record<string, Story> = {
 const productCovers: Record<string, string> = {
   "/cases/collaborative-care": "/board/care-emerald.webp",
   "/foody": "/board/foody-plush.webp",
-  "/cases/solo-tracker": "/board/copilot.webp",
+  "/cases/solo-tracker": "/board/group-lilac.webp",
   "/cases/triz": "/board/sava-plush.webp",
 };
 
@@ -131,7 +138,7 @@ const challengeTracker: Pin = {
   discussionUrl: "https://t.me/m/QFdo82pOMmZi",
   projectUrl: "https://t.me/zzzzzzz5550bot",
   title: "AI трекер по образовательной программе",
-  src: "/board/challenge-tracker.webp",
+  src: "/board/tracker-people.webp",
   description: "AI-ассистентка помогает участникам пройти программу. Каждую неделю она присылает статью и задание, а в конце недели подводит итоги по отчётам.",
   audience: "Для авторов челленджей и образовательных программ, которые хотят поддерживать участников между занятиями и предлагать им продолжение после курса.",
   problem: "Если участник застрял на задании, ему трудно понять, как двигаться дальше. Чтобы дать каждому подсказку, автору приходится перечитывать отчёты всей группы.",
@@ -139,7 +146,28 @@ const challengeTracker: Pin = {
   benefit: "За каждый отчёт участник получает баллы. Их можно потратить на следующий челлендж или консультацию со мной. Так у участника появляется стимул регулярно сдавать отчёты, а у меня — возможность предложить ему другие продукты.",
 };
 
-const products = [...casePins(HEALTH_CASES), challengeTracker];
+const careCompanion: Pin = {
+  discussionUrl: `${STUDIO_TG_URL}?text=${encodeURIComponent(
+    "Виктория, здравствуйте! Меня заинтересовал ваш продукт Соло трекер. Хочу обсудить похожий продукт для своей практики",
+  )}`,
+  title: "Care Companion",
+  src: "/board/companion-mint.webp",
+  price: "25 000 ₽",
+  priceLabel: "Разработка под вашу методику",
+  description: "AI-трекер для общего чата специалиста и клиента, который помогает не сбиться с пути к цели.",
+  audience: "Для поведенческих психологов, хелс-коучей, нейрокоучей, нейропсихологов, логопедов и всех специалистов, которые проводят практико-ориентированную терапию или трекшены.",
+  problem: "Иногда только на следующей сессии вы узнаёте, что клиент перестал выполнять задания. Он пропускает практику, не видит изменений и может бросить программу до её завершения.\n\nДаже после успешного цикла встреч новые навыки требуют закрепления. Продолжать регулярные консультации многим дорого, а без поддержки клиенту бывает трудно сохранить результат.",
+  solution: [
+    "После сессии бот фиксирует в общем чате цель клиента и ваши договорённости о следующем шаге.",
+    "Между встречами вы отправляете задания и материалы. Бот собирает отчёты, дневниковые записи и инсайты клиента.",
+    "В конце дня бот подводит итоги и показывает вам обоим, что уже получилось и на каком этапе программы находится клиент.",
+    "В одной таблице вы видите, как часто клиент практикуется и какие задания выполняет. Если он перестал заниматься, вы можете связаться с ним и скорректировать задание до следующей встречи.",
+    "После завершения программы вы можете оставить трекер в чате, чтобы клиент продолжал практиковаться и отслеживать прогресс самостоятельно.",
+  ],
+  benefit: "Вы можете вовремя поддержать тех, кто рискует бросить программу, а после цикла встреч предложить более доступный формат поддержки — подписку на трекер. Для вашей практики это дополнительный источник регулярного дохода.",
+};
+
+const products = [careCompanion, ...casePins(HEALTH_CASES), challengeTracker];
 const boards = {
   consulting: servicePins,
   projects: products,
@@ -191,6 +219,7 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
 }
 
 function coverStyle(pin: Pin) {
+  if (pin.src === "/board/companion-mint.webp") return "object-cover object-center";
   if (pin.productPath === "/cases/collaborative-care") return "object-cover object-bottom";
   return "object-cover";
 }
@@ -213,11 +242,11 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
       }}
       className="fixed inset-0 m-auto max-h-[92dvh] w-[94vw] max-w-[1080px] overflow-auto overscroll-contain rounded-pin-dialog bg-white p-0 text-black shadow-2xl backdrop:bg-black/45"
     >
-      <div className="grid md:grid-cols-[46%_1fr]">
-        <div className="relative h-[32dvh] bg-pin-cover md:sticky md:top-0 md:h-[min(78dvh,680px)] md:min-h-full">
+      <div className="relative md:pl-[46%]">
+        <div className="relative h-[32dvh] bg-pin-cover md:absolute md:inset-y-0 md:left-0 md:h-auto md:w-[46%]">
           <PinCover pin={pin} sizes="(min-width: 768px) 46vw, 94vw" />
         </div>
-        <div className="px-6 pt-7 pb-9 md:p-10">
+        <div className="bg-white px-6 pt-7 pb-9 md:max-h-[92dvh] md:min-h-[min(78dvh,680px)] md:overflow-y-auto md:p-10">
           <button
             type="button"
             aria-label="Закрыть и вернуться к карточкам"
@@ -230,7 +259,7 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
           <p className="mt-4 text-[15px] leading-relaxed">{pin.description}</p>
           {pin.status && <p className="mt-2 text-sm">{pin.status}</p>}
           {!pin.steps && pin.price && (
-            <p className="mt-3 text-sm font-semibold">Разработка похожего продукта · {pin.price}</p>
+            <p className="mt-3 text-sm font-semibold">{pin.priceLabel ?? "Разработка похожего продукта"} · {pin.price}</p>
           )}
           <a
             href={pin.discussionUrl ?? "https://t.me/m/zLlqdzVpNWZi"}
@@ -241,15 +270,21 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
             Обсудить проект ↗
           </a>
           <dl className="mt-6 space-y-5">
-            {[
+            {([
               ["Для кого", pin.audience],
               ["Проблема", pin.problem],
               ["Решение", pin.solution],
               ["Преимущество", pin.benefit],
-            ].map(([label, value]) => (
+            ] as const).map(([label, value]) => (
               <div key={label}>
                 <dt className="font-semibold">{label}</dt>
-                <dd className="mt-1 text-sm leading-relaxed text-zinc-700">{value}</dd>
+                <dd className="mt-1 whitespace-pre-line text-sm leading-relaxed text-zinc-700">
+                  {Array.isArray(value) ? (
+                    <ul className="list-disc space-y-3 pl-5">
+                      {value.map((step) => <li key={step}>{step}</li>)}
+                    </ul>
+                  ) : value}
+                </dd>
               </div>
             ))}
           </dl>

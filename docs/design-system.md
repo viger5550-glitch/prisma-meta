@@ -1,4 +1,4 @@
-﻿# Дизайн-система PRISMA
+# Дизайн-система PRISMA
 
 Запустите `npm run dev` и откройте [живой справочник](http://localhost:3055/design-system).
 Страница доступна в режиме разработки. В продакшене этот маршрут возвращает 404.
@@ -14,7 +14,7 @@
 | Размер главного заголовка, вертикальная черта, точка, поля | [studioUi.tsx](../src/components/meta/studioUi.tsx) → `heroHeading`, `SectionTitle`, `Dot`, `shell` | Сравните главную и кейсы |
 | Ширина, промежутки и скругления | [tokens.ts](../src/design/tokens.ts) → `board` | Откройте обе вкладки и окно проекта |
 | Вид кнопок и подписей | [styles.ts](../src/design/styles.ts) | Проверьте наведение, Tab и Enter |
-| Вкладки и адреса | [HomeProductTabs.tsx](../src/components/meta/HomeProductTabs.tsx) | Проверьте `/?tab=projects` и `/?tab=consulting` |
+| Вкладки и адреса | [HomeProductTabs.tsx](../src/components/meta/HomeProductTabs.tsx) | Откройте `/?tab=consulting`: консалтинг активен, параметр исчезает. При переключении адрес сохраняется. |
 | Проекты, обложки, цены и ссылки | [AudienceBoard.tsx](../src/components/meta/AudienceBoard.tsx) → `stories`, `productCovers`, `productPrices`, `challengeTracker` | Сравните сетку и раскрытую карточку |
 | Названия и краткие описания продуктов | [healthTech.ts](../src/components/meta/healthTech.ts) → `HEALTH_CASES` | Данные также используются на страницах кейсов |
 | Этапы и стоимость услуг | [ProductConsultingSections.tsx](../src/components/meta/ProductConsultingSections.tsx) и `services` в AudienceBoard | Проверьте раскрытие этапов и страницу консалтинга |

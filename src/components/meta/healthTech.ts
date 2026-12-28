@@ -44,11 +44,11 @@ export const HEALTH_CASES: StudioCase[] = [
   {
     category: "health",
     direction: "Health · Wellbeing",
-    word: "Care platform",
+    word: "Care Platform",
     tags: "Companion app + Co-pilot",
     audience: "Для авторов программ, коучей и терапевтов, которые ведут людей к изменениям",
-    title: "Care platform",
-    text: "Два AI-помощника на одной базе данных: companion ведёт участника по вашей программе, co-pilot показывает вам динамику и сигналы.",
+    title: "Care Platform",
+    text: "Платформа для сопровождения клиентов между сессиями. У каждого клиента свой бот с заданиями, а у вас — личный кабинет с карточками клиентов и аналитикой прогресса по всей программе.",
     href: "/cases/collaborative-care",
   },
   {
