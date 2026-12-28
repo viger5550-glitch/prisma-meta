@@ -117,8 +117,8 @@ const productPrices: Record<string, string> = {
 const productTags: Record<string, string> = {
   "/cases/collaborative-care": "HealthTech",
   "/foody": "Wellness",
-  "/cases/solo-tracker": "EdTech",
-  "/cases/triz": "EdTech",
+  "/cases/solo-tracker": "Education",
+  "/cases/triz": "Education",
 };
 
 function casePins(items: typeof HEALTH_CASES): Pin[] {
@@ -142,7 +142,7 @@ const challengeTracker: Pin = {
   discussionUrl: "https://t.me/m/QFdo82pOMmZi",
   projectUrl: "https://t.me/zzzzzzz5550bot",
   title: "AI трекер по образовательной программе",
-  tag: "EdTech",
+  tag: "Education",
   src: "/board/track-bike.webp",
   description: "AI-ассистентка помогает участникам пройти программу. Каждую неделю она присылает статью и задание, а в конце недели подводит итоги по отчётам.",
   audience: "Для авторов челленджей и образовательных программ, которые хотят поддерживать участников между занятиями и предлагать им продолжение после курса.",
