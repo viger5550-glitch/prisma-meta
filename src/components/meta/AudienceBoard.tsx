@@ -117,7 +117,7 @@ const productPrices: Record<string, string> = {
 const productTags: Record<string, string> = {
   "/cases/collaborative-care": "Health",
   "/foody": "Wellness",
-  "/cases/solo-tracker": "Education",
+  "/cases/solo-tracker": "Community",
   "/cases/triz": "Education",
 };
 
