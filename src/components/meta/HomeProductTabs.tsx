@@ -59,11 +59,6 @@ export function HomeProductTabs({ preview = false }: { preview?: boolean } = {})
     <>
       {preview ? <div className={shell}>{tabList}</div> : <FounderSection footer={tabList} />}
       <div id="audience-content" className={`pt-7 pb-12 ${shell}`}>
-        <p className="mb-7 max-w-[760px] text-[16px] leading-relaxed text-black">
-          {active === "projects"
-            ? "Вы можете заказать у меня похожий продукт для своей аудитории. В каждой карточке указана ориентировочная стоимость разработки. Выберите близкий пример и нажмите «Обсудить проект», чтобы рассказать мне о своей задаче."
-            : "Вы можете заказать аудит пользовательского пути, проектирование или разработку MVP. Откройте карточку, чтобы посмотреть этапы работы и стоимость."}
-        </p>
         <AudienceBoard key={active} audience={active} />
       </div>
     </>

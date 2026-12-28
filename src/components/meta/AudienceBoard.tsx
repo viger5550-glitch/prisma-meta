@@ -1,5 +1,5 @@
 import { dialogAction, projectLink, pinHeading, pinBody } from "@/design/styles";
-import { board, boardVariables } from "@/design/tokens";
+import { boardVariables } from "@/design/tokens";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -31,7 +31,7 @@ type Pin = Story & {
 
 const services = [
   {
-    title: "Исследование текущего пользовательского опыта",
+    title: "Аудит текущего пользовательского опыта",
     description: "Провожу исследование пользовательских сценариев и ищу, где пользователи бросают и уходят из приложения.",
     result: "После сессии у команды есть карта барьеров и список гипотез в порядке приоритета.",
     features: consultationFeatures,
@@ -71,12 +71,7 @@ const stories: Record<string, Story> = {
   "/cases/collaborative-care": {
     audience: "Для психологов, тренеров, коучей и авторов программ, которые ведут несколько клиентов одновременно и хотят видеть динамику каждого.",
     problem: "Когда у каждого клиента свой чат, трудно вовремя заметить, кто перестал практиковаться. Перед встречей приходится искать договорённости в переписке и сверять отчёты за разные недели.",
-    solution: [
-      "Вы настраиваете в боте задания и материалы по своей методике. Каждый клиент получает их в отдельном диалоге с ботом, ведёт дневник и фиксирует инсайты.",
-      "В кабинете специалиста вы видите, на каком этапе находится каждый клиент, кто стал реже выполнять задания и кому пора предложить следующую встречу.",
-      "В карточке клиента собраны его цель, договорённости, отчёты и наблюдения. Перед сессией можно сравнить активность за несколько недель и выбрать, что обсудить.",
-      "Аналитика по всей программе показывает, на каких заданиях клиенты чаще всего останавливаются. Вы можете изменить упражнение или добавить подсказку на этом этапе.",
-    ],
+    solution: "Вы настраиваете задания по своей методике, а клиенты получают их в боте и ведут там дневник. В личном кабинете вы видите прогресс каждого клиента и узнаёте, на каких заданиях чаще всего останавливаются участники программы.",
     benefit: "Вы видите, кому сейчас нужна поддержка, и можете связаться с клиентом до следующей сессии. После завершения программы можно предложить сопровождение по подписке, чтобы клиент продолжал закреплять навыки по более доступной цене.",
   },
   "/foody": {
@@ -138,7 +133,7 @@ const challengeTracker: Pin = {
   discussionUrl: "https://t.me/m/QFdo82pOMmZi",
   projectUrl: "https://t.me/zzzzzzz5550bot",
   title: "AI трекер по образовательной программе",
-  src: "/board/tracker-people.webp",
+  src: "/board/track-bike.webp",
   description: "AI-ассистентка помогает участникам пройти программу. Каждую неделю она присылает статью и задание, а в конце недели подводит итоги по отчётам.",
   audience: "Для авторов челленджей и образовательных программ, которые хотят поддерживать участников между занятиями и предлагать им продолжение после курса.",
   problem: "Если участник застрял на задании, ему трудно понять, как двигаться дальше. Чтобы дать каждому подсказку, автору приходится перечитывать отчёты всей группы.",
@@ -156,14 +151,8 @@ const careCompanion: Pin = {
   priceLabel: "Разработка под вашу методику",
   description: "AI-трекер для общего чата специалиста и клиента, который помогает не сбиться с пути к цели.",
   audience: "Для поведенческих психологов, хелс-коучей, нейрокоучей, нейропсихологов, логопедов и всех специалистов, которые проводят практико-ориентированную терапию или трекшены.",
-  problem: "Иногда только на следующей сессии вы узнаёте, что клиент перестал выполнять задания. Он пропускает практику, не видит изменений и может бросить программу до её завершения.\n\nДаже после успешного цикла встреч новые навыки требуют закрепления. Продолжать регулярные консультации многим дорого, а без поддержки клиенту бывает трудно сохранить результат.",
-  solution: [
-    "После сессии бот фиксирует в общем чате цель клиента и ваши договорённости о следующем шаге.",
-    "Между встречами вы отправляете задания и материалы. Бот собирает отчёты, дневниковые записи и инсайты клиента.",
-    "В конце дня бот подводит итоги и показывает вам обоим, что уже получилось и на каком этапе программы находится клиент.",
-    "В одной таблице вы видите, как часто клиент практикуется и какие задания выполняет. Если он перестал заниматься, вы можете связаться с ним и скорректировать задание до следующей встречи.",
-    "После завершения программы вы можете оставить трекер в чате, чтобы клиент продолжал практиковаться и отслеживать прогресс самостоятельно.",
-  ],
+  problem: "Мотивация на сессиях есть, но после клиент забывает выполнять практику, вести дневник. Это приводит к тому, что он не видит прогресс и бросает программу.",
+  solution: "В общем чате бот фиксирует цель и договорённости, собирает отчёты и инсайты клиента и подводит итоги дня.\n\nА вы на дашборде видите динамику и можете скорректировать трекшен. После курса клиент может продолжать практику с ботом и самостоятельно отслеживать прогресс.",
   benefit: "Вы можете вовремя поддержать тех, кто рискует бросить программу, а после цикла встреч предложить более доступный формат поддержки — подписку на трекер. Для вашей практики это дополнительный источник регулярного дохода.",
 };
 
@@ -180,7 +169,7 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
       <span aria-hidden="true" className={`${frame} bg-prisma`}>
         <span className="flex h-[78%] w-[78%] flex-col">
           <span className="flex justify-between text-[5.4cqw] font-bold leading-none">
-            {"RESEARCH".split("").map((letter, i) => <span key={i}>{letter}</span>)}
+            {"AUDIT".split("").map((letter, i) => <span key={i}>{letter}</span>)}
           </span>
           <span className="mt-[5cqw] flex flex-1 justify-between">
             {Array.from({ length: 24 }, (_, i) => (
@@ -215,11 +204,29 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
       </span>
     );
   }
+  if (pin.src === "/board/track-bike.webp") {
+    // Разница синего и красного каналов изолирует линию от серого фона и чёрного текста.
+    const [red, green, blue] = GREEN.slice(1).match(/../g)!.map(hex => parseInt(hex, 16));
+    const matrix = [red, green, blue].map((channel, i) => {
+      const shift = (channel - [14, 75, 230][i]) / (230 - 14);
+      return [Number(i === 0) - shift, Number(i === 1), Number(i === 2) + shift, 0, 0].join(" ");
+    });
+    const filter = `<svg xmlns="http://www.w3.org/2000/svg"><filter id="track" color-interpolation-filters="sRGB"><feColorMatrix values="${matrix.join(" ")} 0 0 0 1 0"/></filter></svg>`;
+    return <Image src={pin.src} alt="" fill sizes={sizes} className="object-contain bg-[#f6f6f6]" style={{ filter: `url("data:image/svg+xml,${encodeURIComponent(filter)}#track")` }} />;
+  }
+  if (pin.src === "/board/companion-mint.webp") {
+    return (
+      <span className="absolute inset-0 isolate bg-linear-to-br from-[#cfbfff] to-[#efedff]">
+        <Image src={pin.src} alt="" fill sizes={sizes} className="object-contain object-center grayscale contrast-200 mix-blend-multiply" />
+      </span>
+    );
+  }
   return <Image src={pin.src} alt="" fill sizes={sizes} className={coverStyle(pin)} />;
 }
 
 function coverStyle(pin: Pin) {
-  if (pin.src === "/board/companion-mint.webp") return "object-cover object-center";
+
+
   if (pin.productPath === "/cases/collaborative-care") return "object-cover object-bottom";
   return "object-cover";
 }
@@ -251,7 +258,7 @@ function PinDialog({ pin, onClose }: { pin: Pin; onClose: () => void }) {
             type="button"
             aria-label="Закрыть и вернуться к карточкам"
             onClick={() => ref.current?.close()}
-            className="absolute top-4 left-4 grid size-11 cursor-pointer place-items-center rounded-full bg-white text-2xl shadow-sm hover:bg-zinc-100"
+            className="absolute top-4 left-4 grid size-11 cursor-pointer place-items-center border-0 bg-transparent text-2xl hover:opacity-70 focus-visible:outline-2"
           >
             ←
           </button>
@@ -312,7 +319,7 @@ export function AudienceBoard({ audience }: { audience: HomeProductTab }) {
 
   return (
     <>
-      <div id="portfolio" style={boardVariables} className="grid grid-cols-2 items-start gap-x-[var(--pin-columnGap)] gap-y-[var(--pin-rowGap)] sm:grid-cols-[repeat(auto-fill,var(--pin-width))]">
+      <div id="portfolio" style={boardVariables} className="grid grid-cols-2 items-start gap-x-[var(--pin-columnGap)] gap-y-[var(--pin-rowGap)] md:grid-cols-3 md:max-w-[1000px]">
         {boards[audience].map((pin) => (
           <button
             type="button"
@@ -322,8 +329,8 @@ export function AudienceBoard({ audience }: { audience: HomeProductTab }) {
             onClick={() => setSelected(pin)}
             className="group flex w-full min-w-0 flex-col cursor-pointer rounded-pin text-left text-black"
           >
-            <span className="relative block w-full aspect-[4/5] group-[&:nth-child(4n+2)]:aspect-square group-[&:nth-child(4n+3)]:aspect-[3/4] group-[&:nth-child(4n+4)]:aspect-[5/6] overflow-hidden rounded-pin bg-pin-cover">
-              <PinCover pin={pin} sizes={`(min-width: 640px) ${board.width}px, 46vw`} />
+            <span className="relative block w-full aspect-[4/5] group-[&:nth-child(3n+2)]:aspect-square group-[&:nth-child(3n)]:aspect-[3/4] overflow-hidden rounded-pin bg-pin-cover">
+              <PinCover pin={pin} sizes="(min-width: 1150px) 323px, (min-width: 768px) 29vw, 46vw" />
             </span>
             <span className={pinHeading}>{pin.title}</span>
             {pin.status && <span className="mt-2 block text-xs">{pin.status}</span>}
