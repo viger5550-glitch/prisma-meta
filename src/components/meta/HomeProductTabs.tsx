@@ -9,7 +9,7 @@ import { shell } from "./studioUi";
 
 const tabs = [
   { id: "projects", label: "Портфолио" },
-  { id: "consulting", label: "Продуктовый консалтинг" },
+  { id: "consulting", label: "Консалтинг" },
 ] as const;
 
 export type HomeProductTab = (typeof tabs)[number]["id"];

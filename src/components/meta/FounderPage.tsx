@@ -142,16 +142,6 @@ export function FounderSection({ footer }: { footer?: ReactNode } = {}) {
               <p className="m-0 text-[16px] leading-[1.8] text-pretty text-black">
                 В проектировании продуктов использую подход на стыке дизайна поведения и циклов обратной связи. Это позволяет пользователям успешно проходить программы и трекшены, а специалистам видеть прогресс и динамику.
               </p>
-              <ul className="mt-6 flex list-none flex-wrap gap-2 p-0">
-                {["HealthTech", "EdTech", "Wellness", "Mental Health"].map((label) => (
-                  <li
-                    key={label}
-                    className="rounded-full border border-black/20 bg-ink px-3 py-1 text-[11px] text-white"
-                  >
-                    {label}
-                  </li>
-                ))}
-              </ul>
             </div>
             {SHOW_FOUNDER_PATH && (
             <div className="flex max-w-[60ch] flex-col gap-4">

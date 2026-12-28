@@ -19,6 +19,7 @@ type Story = {
 };
 
 type Pin = Story & {
+  tag?: string;
   title: string;
   description: string;
   src: string;
@@ -113,11 +114,19 @@ const productPrices: Record<string, string> = {
   "/cases/triz": "100 000 ₽",
 };
 
+const productTags: Record<string, string> = {
+  "/cases/collaborative-care": "HealthTech",
+  "/foody": "Wellness",
+  "/cases/solo-tracker": "EdTech",
+  "/cases/triz": "EdTech",
+};
+
 function casePins(items: typeof HEALTH_CASES): Pin[] {
   return items.flatMap(({ href, title, text, status }) => {
     if (!href || !stories[href]) return [];
     return [{
       ...stories[href],
+      tag: productTags[href],
       title,
       description: text,
       status,
@@ -133,6 +142,7 @@ const challengeTracker: Pin = {
   discussionUrl: "https://t.me/m/QFdo82pOMmZi",
   projectUrl: "https://t.me/zzzzzzz5550bot",
   title: "AI трекер по образовательной программе",
+  tag: "EdTech",
   src: "/board/track-bike.webp",
   description: "AI-ассистентка помогает участникам пройти программу. Каждую неделю она присылает статью и задание, а в конце недели подводит итоги по отчётам.",
   audience: "Для авторов челленджей и образовательных программ, которые хотят поддерживать участников между занятиями и предлагать им продолжение после курса.",
@@ -146,6 +156,7 @@ const careCompanion: Pin = {
     "Виктория, здравствуйте! Меня заинтересовал ваш продукт Соло трекер. Хочу обсудить похожий продукт для своей практики",
   )}`,
   title: "Care Companion",
+  tag: "Mental Health",
   src: "/board/companion-mint.webp",
   price: "25 000 ₽",
   priceLabel: "Разработка под вашу методику",
@@ -217,8 +228,21 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
     });
     const filter = `<svg xmlns="http://www.w3.org/2000/svg"><filter id="track" color-interpolation-filters="sRGB"><feColorMatrix values="${matrix.join(" ")} -1.1 0 0 1.05 0"/></filter></svg>`;
     return (
-      <span className="absolute inset-0 bg-portfolio-lilac">
-        <Image src={pin.src} alt="" fill sizes={sizes} className="object-contain" style={{ filter: `url("data:image/svg+xml,${encodeURIComponent(filter)}#track")` }} />
+      <span className={`${frame} overflow-hidden bg-portfolio-lilac`}>
+        <span className="relative aspect-[4/5] w-full shrink-0">
+          <span
+            className="absolute top-[22.31%] left-0 h-[8.53%] w-[6%]"
+            style={{ backgroundColor: GREEN }}
+          />
+          <Image
+            src={pin.src}
+            alt=""
+            fill
+            sizes={sizes}
+            className="[clip-path:polygon(0_0,100%_0,100%_100%,70%_100%,70%_78%,0_78%)]"
+            style={{ filter: `url("data:image/svg+xml,${encodeURIComponent(filter)}#track")` }}
+          />
+        </span>
       </span>
     );
   }
@@ -226,6 +250,21 @@ function PinCover({ pin, sizes }: { pin: Pin; sizes: string }) {
     return (
       <span className="absolute inset-0 isolate bg-portfolio-lilac">
         <Image src={pin.src} alt="" fill sizes={sizes} className="object-contain object-center grayscale contrast-200 mix-blend-multiply" />
+      </span>
+    );
+  }
+  if (pin.productPath === "/cases/triz") {
+    return (
+      <span className={`${frame} overflow-hidden bg-[linear-gradient(110deg,#ffda85,#92bed8)]`}>
+        <span className="relative aspect-[4/5] w-[78%] max-h-[97.5%] [mask-image:linear-gradient(to_right,transparent,black_10%,black_90%,transparent)]">
+          <Image
+            src={pin.src}
+            alt=""
+            fill
+            sizes={sizes}
+            className="object-cover [mask-image:linear-gradient(to_bottom,transparent,black_6%,black_94%,transparent)]"
+          />
+        </span>
       </span>
     );
   }
@@ -339,6 +378,11 @@ export function AudienceBoard({ audience }: { audience: HomeProductTab }) {
           >
             <span className="relative block w-full aspect-[4/5] group-[&:nth-child(3n+2)]:aspect-square group-[&:nth-child(3n)]:aspect-[3/4] overflow-hidden rounded-pin bg-pin-cover">
               <PinCover pin={pin} sizes="(min-width: 1150px) 323px, (min-width: 768px) 29vw, 46vw" />
+              {pin.tag && (
+                <span className="absolute top-4 left-4 rounded-full bg-black/85 px-2.5 py-1 text-[10px] leading-3 text-white sm:top-5 sm:left-5 sm:text-[11px]">
+                  {pin.tag}
+                </span>
+              )}
             </span>
             <span className={pinHeading}>{pin.title}</span>
             {pin.status && <span className="mt-2 block text-xs">{pin.status}</span>}
